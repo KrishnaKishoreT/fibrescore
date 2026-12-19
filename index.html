@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>FibreScore — Check Your Indian Meal's Fibre Score</title>
-  <meta name="description" content="Find out your daily Indian meal FibreScore, hidden carb load, and exact fiber gap in under 60 seconds." />
+  <title>FibreScore — Check Your Daily Indian Meal Score</title>
+  <meta name="description" content="Find out if your daily Indian meal has enough fibre in 1 minute. Works for Veg, Egg & Non-Veg meals." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -102,7 +102,7 @@
     /* Main Content */
     .content {
       flex: 1;
-      padding: 24px 20px 110px;
+      padding: 20px 20px 110px;
       animation: fadeIn 0.25s ease;
     }
     @keyframes fadeIn {
@@ -123,38 +123,6 @@
       color: var(--muted);
       line-height: 1.5;
       margin-bottom: 22px;
-    }
-
-    /* Hero / Welcome */
-    .hero-badge {
-      display: inline-block;
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 6px 12px;
-      border-radius: 99px;
-      margin-bottom: 16px;
-    }
-    .hero-title {
-      font-size: 30px;
-      line-height: 1.18;
-      margin-bottom: 14px;
-    }
-    .hero-points {
-      margin: 24px 0;
-      display: grid;
-      gap: 12px;
-    }
-    .hero-point {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 12px 14px;
-      background: var(--bg);
-      border-radius: 12px;
-      font-size: 14px;
-      font-weight: 500;
     }
 
     /* Cards & Options */
@@ -490,10 +458,11 @@
   </div>
 
   <script>
-    // Optional: Paste your Google Apps Script Web App URL or Supabase endpoint here to save leads
+    // Optional: Paste your Google Apps Script Web App URL here to save leads automatically
     const LEAD_WEBHOOK_URL = "";
 
     const state = {
+      lang: "en",
       screen: "welcome",
       history: [],
       diet: "", // veg | egg | nonveg
@@ -517,6 +486,44 @@
       nonVegCount: 0,
       leadSubmitted: false
     };
+
+    const WELCOME_COPY = {
+      en: {
+        badge: "FREE • TAKES 1 MINUTE",
+        title: "Is your daily food giving you enough fibre?",
+        sub: "Even after eating full home-cooked meals, many of us feel <strong>heavy, sleepy, or bloated</strong>. Check your meal score in 1 minute.",
+        p1: "Pick your daily rice, roti, idli, dosa & sabzi",
+        p2: "Works for Veg, Egg & Non-Veg meals",
+        p3: "Simple result you can understand & share",
+        cta: "Start Free Check →",
+        note: "No login needed • 100% Free"
+      },
+      te: {
+        badge: "ఉచితం • 1 నిమిషం మాత్రమే",
+        title: "మీ రోజువారీ భోజనంలో తగినంత ఫైబర్ ఉందా?",
+        sub: "ఇంట్లో వండిన భోజనం కడుపునిండా తిన్నా కూడా <strong>బరువుగా, నిద్రగా లేదా గ్యాస్‌గా</strong> అనిపిస్తుందా? 1 నిమిషంలో మీ స్కోర్ చెక్ చేసుకోండి.",
+        p1: "మీరు తినే అన్నం, రొట్టె, ఇడ్లీ, దోస & కూరలను ఎంచుకోండి",
+        p2: "వెజ్, ఎగ్ & నాన్-వెజ్ భోజనాలకు పనిచేస్తుంది",
+        p3: "అర్థం చేసుకోవడానికి & షేర్ చేయడానికి సులువైన రిజల్ట్",
+        cta: "ఉచితంగా చెక్ చేయండి →",
+        note: "లాగిన్ అవసరం లేదు • పూర్తిగా ఉచితం"
+      },
+      hi: {
+        badge: "मुफ़्त • सिर्फ़ 1 मिनट",
+        title: "क्या आपके रोज़ के खाने में पूरा फाइबर है?",
+        sub: "घर का पेट भर खाना खाने के बाद भी कई बार <strong>भारीपन, नींद या गैस</strong> महसूस होती है। 1 मिनट में अपना स्कोर चेक करें।",
+        p1: "अपना रोज़ का चावल, रोटी, इडली, डोसा और सब्ज़ी चुनें",
+        p2: "वेज, अंडा और नॉन-वेज खाने के लिए",
+        p3: "आसान रिज़ल्ट जिसे समझना और शेयर करना सरल है",
+        cta: "मुफ़्त चेक शुरू करें →",
+        note: "लॉगिन की ज़रूरत नहीं • 100% मुफ़्त"
+      }
+    };
+
+    function setLang(l) {
+      state.lang = l;
+      render();
+    }
 
     // Food Catalog
     const BFAST_FOODS = {
@@ -698,7 +705,6 @@
     }
 
     function computeScore() {
-      // Personalized baseline target (~25g female, ~30g male, adjusted slightly for higher weight/height)
       let target = state.gender === "Female" ? 25 : 30;
       if (state.age >= 51) target -= 2;
       if (state.weight >= 85) target += 3;
@@ -762,6 +768,7 @@
 
       const payload = {
         name, phone,
+        lang: state.lang,
         score: stats.finalScore,
         gap_g: stats.gap,
         diet: state.diet,
@@ -810,22 +817,71 @@
       const filterDiet = (arr) => arr.filter(i => i.diet.includes(state.diet || "veg"));
 
       switch (state.screen) {
-        case "welcome":
+        case "welcome": {
+          const c = WELCOME_COPY[state.lang || "en"];
+          const langBtn = (code, label) => `
+            <button type="button" onclick="setLang('${code}')" style="
+              padding:7px 14px;
+              border-radius:99px;
+              border:1.5px solid ${state.lang===code ? '#156534' : '#d8e2db'};
+              background:${state.lang===code ? '#156534' : '#ffffff'};
+              color:${state.lang===code ? '#ffffff' : '#324438'};
+              font-size:13px;
+              font-weight:700;
+              cursor:pointer;
+            ">${label}</button>
+          `;
+
           content.innerHTML = `
-            <div style="padding-top:26px;">
-              <div class="hero-badge">FREE 60-SECOND DIAGNOSTIC</div>
-              <h1 class="hero-title">What's your Indian meal's real FibreScore?</h1>
-              <p class="subtitle">Most home-cooked Indian meals look healthy—yet leave you sluggish and short on daily fiber. Check your exact score based on what you actually eat.</p>
-              <div class="hero-points">
-                <div class="hero-point"><span>🍛</span><span>Exact Indian dishes & portion steppers</span></div>
-                <div class="hero-point"><span>🥗</span><span>Veg, Eggetarian & Non-Veg tailored</span></div>
-                <div class="hero-point"><span>📊</span><span>Personalized daily target & gap analysis</span></div>
+            <div style="padding-top:4px; text-align:center;">
+              <div style="display:flex; justify-content:center; gap:8px; margin-bottom:16px;">
+                ${langBtn('en', 'English')}
+                ${langBtn('te', 'తెలుగు')}
+                ${langBtn('hi', 'हिन्दी')}
               </div>
-              <button class="btn-primary" style="margin-top:12px;" onclick="setScreen('diet')">Check My Score →</button>
-              <p class="cta-note">No sign-up required to see your score</p>
+
+              <div style="background:linear-gradient(135deg,#fff3d6 0%,#e6f5ea 100%); border-radius:22px; padding:22px 16px; margin-bottom:20px; border:1px solid #d7e8dc;">
+                <div style="font-size:48px; line-height:1.2; letter-spacing:4px; margin-bottom:10px;">
+                  🍚 🫓 🥗
+                </div>
+                <div style="display:inline-block; background:#156534; color:#fff; font-size:12px; font-weight:700; padding:5px 14px; border-radius:99px;">
+                  ${c.badge}
+                </div>
+              </div>
+
+              <h1 style="font-size:26px; line-height:1.28; margin-bottom:10px; color:#112418;">
+                ${c.title}
+              </h1>
+
+              <p style="font-size:15px; color:#4b5e52; line-height:1.5; margin-bottom:22px;">
+                ${c.sub}
+              </p>
+
+              <div style="display:grid; gap:10px; text-align:left; margin-bottom:24px;">
+                <div style="display:flex; align-items:center; gap:12px; padding:13px 14px; background:#f8faf8; border:1px solid #e2e8e4; border-radius:14px; font-size:14px; font-weight:600; color:#112418;">
+                  <span style="font-size:22px;">🍛</span>
+                  <span>${c.p1}</span>
+                </div>
+                <div style="display:flex; align-items:center; gap:12px; padding:13px 14px; background:#f8faf8; border:1px solid #e2e8e4; border-radius:14px; font-size:14px; font-weight:600; color:#112418;">
+                  <span style="font-size:22px;">🟢</span>
+                  <span>${c.p2}</span>
+                </div>
+                <div style="display:flex; align-items:center; gap:12px; padding:13px 14px; background:#f8faf8; border:1px solid #e2e8e4; border-radius:14px; font-size:14px; font-weight:600; color:#112418;">
+                  <span style="font-size:22px;">📱</span>
+                  <span>${c.p3}</span>
+                </div>
+              </div>
+
+              <button class="btn-primary" style="font-size:17px; padding:17px; border-radius:16px; box-shadow:0 6px 16px rgba(21,101,52,0.22);" onclick="setScreen('diet')">
+                ${c.cta}
+              </button>
+              <p class="cta-note" style="font-size:13px; margin-top:10px;">
+                ${c.note}
+              </p>
             </div>
           `;
           break;
+        }
 
         case "diet":
           showChrome(false);
@@ -1145,7 +1201,7 @@
             : { label: "Good Foundation", color: "var(--good)" };
 
           const waShareUrl = `https://wa.me/?text=${encodeURIComponent(
-            `I just checked my FibreScore and got ${stats.finalScore}/100 (${stats.gap}g short every day). Check your Indian meal in 60 seconds here: https://fibrescore.in`
+            `I just checked my FibreScore and got ${stats.finalScore}/100 (${stats.gap}g short every day). Check your Indian meal in 1 minute here: https://fibrescore.in`
           )}`;
 
           content.innerHTML = `
