@@ -189,4 +189,4 @@ ${urls.map((u) => `  <url><loc>${u}</loc></url>`).join("\n")}
 </urlset>`;
 
 fs.writeFileSync("sitemap.xml", sitemap, "utf8");
-console.log(\`Generated \${FOODS.length} food pages and sitemap.xml\`);
+console.log(`Generated ${FOODS.length} food pages and sitemap.xml`);
