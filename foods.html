@@ -8,6 +8,21 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  /* Stronger warm-to-fresh background + colorful category chips */
+body {
+  background: linear-gradient(160deg, #fff3d6 0%, #f4fbf5 45%, #e6f6ec 100%) !important;
+  min-height: 100vh;
+}
+.cat-pill:not(.active), .chip:not(.active), .filter-pill:not(.active) {
+  background: #ffffff !important;
+  border: 1.5px solid #cde3d4 !important;
+  color: #15532e !important;
+  box-shadow: 0 2px 6px rgba(21, 101, 52, 0.06);
+}
+.cat-pill:hover, .chip:hover, .filter-pill:hover {
+  background: #ecf7f0 !important;
+  border-color: #156534 !important;
+}
   <style>
     :root {
       --bg: #f6f8f6;
