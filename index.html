@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>FibreScore — Check Your Daily Indian Meal Score</title>
-  <meta name="description" content="Find out if your daily Indian meal has enough fibre in 1 minute. Works for Veg, Egg & Non-Veg meals." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FibreScore — Know the Real Fibre in Your Indian Meals</title>
+  <meta name="description" content="A simple, free Indian food fibre guide and meal calculator. Check how much fibre you really get from rice, roti, idli, dosa, dal, eggs & chicken." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -15,9 +15,10 @@
       --primary: #156534;
       --primary-hover: #0f4d27;
       --primary-soft: #ecf7f0;
+      --warm: #fff8ea;
       --border: #e2e8e4;
       --text: #112418;
-      --muted: #5a6d61;
+      --muted: #53665a;
       --danger: #d93025;
       --amber: #e67c00;
       --good: #1e8e3e;
@@ -28,13 +29,334 @@
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: var(--bg);
+      background: #ffffff;
       color: var(--text);
-      min-height: 100dvh;
-      display: flex;
-      justify-content: center;
+      line-height: 1.5;
     }
 
+    /* ================= WEBSITE VIEW ================= */
+    #site-view { display: block; }
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #edf1ee;
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 12px;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 20px;
+      color: var(--primary);
+      text-decoration: none;
+      letter-spacing: -0.03em;
+    }
+    .logo-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 99px;
+      background: #22a053;
+      display: inline-block;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .nav-links a {
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      transition: color 0.15s;
+    }
+    .nav-links a:hover { color: var(--primary); }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .lang-group {
+      display: flex;
+      background: var(--bg);
+      padding: 3px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+    }
+    .lang-pill {
+      border: none;
+      background: transparent;
+      padding: 5px 10px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .lang-pill.active {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-nav {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-nav:hover { background: var(--primary-hover); }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 64px;
+      background: linear-gradient(180deg, #f8fbf8 0%, #ffffff 100%);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 99px;
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: 42px;
+      line-height: 1.15;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+      color: var(--text);
+    }
+    .hero p {
+      font-size: 17px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 28px;
+      max-width: 520px;
+    }
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+    .btn-hero {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 14px;
+      padding: 16px 28px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(21, 101, 52, 0.2);
+      transition: transform 0.15s, background 0.15s;
+    }
+    .btn-hero:hover { background: var(--primary-hover); transform: translateY(-1px); }
+    .btn-secondary {
+      background: #fff;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 15px 22px;
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .hero-trust {
+      margin-top: 16px;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .hero-visual {
+      background: linear-gradient(135deg, #fff5dc 0%, #e7f6ec 100%);
+      border: 1px solid #d7e8dc;
+      border-radius: 28px;
+      padding: 28px;
+    }
+    .visual-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 12px 30px rgba(17, 36, 24, 0.07);
+    }
+    .vc-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      border-bottom: 1px solid #f0f3f1;
+    }
+    .vc-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .vc-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .vc-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 99px;
+    }
+    .pill-low { background: #fce8e6; color: #c5221f; }
+    .pill-mid { background: #fef7e0; color: #b06000; }
+    .pill-good { background: #e6f4ea; color: #137333; }
+
+    /* Sections */
+    .section { padding: 64px 0; }
+    .section-alt { background: var(--bg); }
+    .section-head {
+      text-align: center;
+      max-width: 620px;
+      margin: 0 auto 40px;
+    }
+    .section-head h2 {
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+    .section-head p {
+      font-size: 15px;
+      color: var(--muted);
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .info-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+    }
+    .info-emoji {
+      font-size: 32px;
+      margin-bottom: 14px;
+      display: inline-block;
+    }
+    .info-card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .info-card p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    /* Food Grid */
+    .food-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .food-tile {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px 16px;
+      text-align: center;
+    }
+    .food-tile .em { font-size: 34px; margin-bottom: 8px; display: block; }
+    .food-tile h4 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+    .food-tile .unit { font-size: 12px; color: var(--muted); margin-bottom: 10px; display: block; }
+    .food-tile .grams {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 99px;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    /* CTA Banner */
+    .cta-banner {
+      background: var(--primary);
+      color: #fff;
+      border-radius: 28px;
+      padding: 48px 28px;
+      text-align: center;
+    }
+    .cta-banner h2 {
+      font-size: 30px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+    .cta-banner p {
+      font-size: 16px;
+      opacity: 0.9;
+      margin-bottom: 26px;
+      max-width: 520px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .btn-white {
+      background: #fff;
+      color: var(--primary);
+      border: none;
+      border-radius: 14px;
+      padding: 16px 32px;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Footer */
+    .footer {
+      border-top: 1px solid #edf1ee;
+      padding: 32px 0;
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* ================= QUIZ VIEW ================= */
+    #quiz-view {
+      display: none;
+      min-height: 100dvh;
+      background: var(--bg);
+      justify-content: center;
+    }
     .app-shell {
       width: 100%;
       max-width: 440px;
@@ -42,16 +364,14 @@
       background: var(--surface);
       display: flex;
       flex-direction: column;
-      box-shadow: 0 0 40px rgba(0, 0, 0, 0.05);
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.06);
       position: relative;
     }
-
-    /* Header & Progress */
     .top-bar {
       padding: 14px 20px 10px;
       position: sticky;
       top: 0;
-      background: rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(8px);
       z-index: 10;
       border-bottom: 1px solid #f0f3f1;
@@ -83,40 +403,22 @@
       font-weight: 600;
       cursor: pointer;
       padding: 4px 8px 4px 0;
-      display: flex;
-      align-items: center;
-      gap: 4px;
     }
-    .brand {
-      font-weight: 800;
-      font-size: 15px;
-      letter-spacing: -0.02em;
-      color: var(--primary);
-    }
-    .step-label {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-    }
-
-    /* Main Content */
-    .content {
+    .quiz-content {
       flex: 1;
-      padding: 20px 20px 110px;
+      padding: 22px 20px 110px;
       animation: fadeIn 0.25s ease;
     }
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
-
-    h1 {
+    .quiz-content h1 {
       font-size: 24px;
       font-weight: 800;
       line-height: 1.25;
       letter-spacing: -0.02em;
       margin-bottom: 8px;
-      color: var(--text);
     }
     .subtitle {
       font-size: 14px;
@@ -124,12 +426,7 @@
       line-height: 1.5;
       margin-bottom: 22px;
     }
-
-    /* Cards & Options */
-    .card-list {
-      display: grid;
-      gap: 12px;
-    }
+    .card-list { display: grid; gap: 12px; }
     .option-card {
       width: 100%;
       text-align: left;
@@ -143,7 +440,6 @@
       gap: 14px;
       transition: all 0.18s ease;
     }
-    .option-card:active { transform: scale(0.99); }
     .option-card.selected {
       border-color: var(--primary);
       background: var(--primary-soft);
@@ -159,20 +455,10 @@
       border-radius: 12px;
       flex-shrink: 0;
     }
-    .option-card.selected .card-emoji {
-      background: #ffffff;
-    }
+    .option-card.selected .card-emoji { background: #fff; }
     .card-body { flex: 1; }
-    .card-title {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 2px;
-    }
-    .card-desc {
-      font-size: 12px;
-      color: var(--muted);
-    }
+    .card-title { font-size: 15px; font-weight: 700; margin-bottom: 2px; }
+    .card-desc { font-size: 12px; color: var(--muted); }
     .check-circle {
       width: 24px;
       height: 24px;
@@ -190,8 +476,6 @@
       background: var(--primary);
       border-color: var(--primary);
     }
-
-    /* Inline Stepper */
     .stepper-wrap {
       margin-top: 10px;
       display: inline-flex;
@@ -211,27 +495,11 @@
       font-size: 18px;
       font-weight: 600;
       cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
-    .step-val {
-      color: #fff;
-      font-size: 14px;
-      font-weight: 700;
-      min-width: 18px;
-      text-align: center;
-    }
+    .step-val { color: #fff; font-size: 14px; font-weight: 700; min-width: 18px; text-align: center; }
 
-    /* Calibration Form */
     .form-grid { display: grid; gap: 16px; }
-    .field label {
-      display: block;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 6px;
-      color: var(--text);
-    }
+    .field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
     .field input {
       width: 100%;
       padding: 13px 14px;
@@ -242,11 +510,7 @@
       outline: none;
     }
     .field input:focus { border-color: var(--primary); }
-    .toggle-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
+    .toggle-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .toggle-btn {
       padding: 12px;
       border: 1.5px solid var(--border);
@@ -256,18 +520,9 @@
       font-weight: 600;
       cursor: pointer;
     }
-    .toggle-btn.active {
-      border-color: var(--primary);
-      background: var(--primary-soft);
-      color: var(--primary);
-    }
-    .row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
+    .toggle-btn.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 
-    /* Footer CTA */
     .bottom-cta {
       position: fixed;
       bottom: 0;
@@ -289,125 +544,35 @@
       font-size: 16px;
       font-weight: 700;
       cursor: pointer;
-      transition: background 0.15s ease;
     }
     .btn-primary:hover { background: var(--primary-hover); }
-    .btn-primary:disabled { background: #a8b8ae; cursor: not-allowed; }
-    .cta-note {
-      text-align: center;
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 8px;
-    }
+    .cta-note { text-align: center; font-size: 12px; color: var(--muted); margin-top: 8px; }
 
-    /* Loader */
-    .loader-box {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 90px 20px;
-    }
+    .loader-box { text-align: center; padding: 90px 20px; }
     .spinner {
-      width: 56px;
-      height: 56px;
+      width: 56px; height: 56px;
       border: 5px solid #e4ece6;
       border-top-color: var(--primary);
       border-radius: 50%;
       animation: spin 0.9s linear infinite;
-      margin-bottom: 24px;
+      margin: 0 auto 24px;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* Results */
-    .score-hero {
-      text-align: center;
-      padding: 24px 16px;
-      border-radius: 20px;
-      background: var(--bg);
-      margin-bottom: 18px;
-    }
-    .score-num {
-      font-size: 56px;
-      font-weight: 800;
-      line-height: 1;
-      letter-spacing: -0.03em;
-    }
-    .score-pill {
-      display: inline-block;
-      margin-top: 10px;
-      padding: 6px 14px;
-      border-radius: 99px;
-      font-size: 13px;
-      font-weight: 700;
-      color: #fff;
-    }
-    .gap-box {
-      margin-top: 14px;
-      font-size: 14px;
-      color: var(--text);
-      line-height: 1.5;
-    }
-    .insight-banner {
-      background: #fff8eb;
-      border: 1px solid #f5d89e;
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 18px;
-      font-size: 13px;
-      line-height: 1.5;
-      color: #5c3b00;
-    }
-    .breakdown {
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 16px;
-      margin-bottom: 18px;
-    }
-    .breakdown h3 {
-      font-size: 14px;
-      font-weight: 700;
-      margin-bottom: 12px;
-    }
+    .score-hero { text-align: center; padding: 24px 16px; border-radius: 20px; background: var(--bg); margin-bottom: 18px; }
+    .score-num { font-size: 56px; font-weight: 800; line-height: 1; letter-spacing: -0.03em; }
+    .score-pill { display: inline-block; margin-top: 10px; padding: 6px 14px; border-radius: 99px; font-size: 13px; font-weight: 700; color: #fff; }
+    .gap-box { margin-top: 14px; font-size: 14px; line-height: 1.5; }
+    .insight-banner { background: #fff8eb; border: 1px solid #f5d89e; border-radius: 14px; padding: 14px; margin-bottom: 18px; font-size: 13px; line-height: 1.5; color: #5c3b00; }
+    .breakdown { border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin-bottom: 18px; }
+    .breakdown h3 { font-size: 14px; font-weight: 700; margin-bottom: 12px; }
     .bar-row { margin-bottom: 12px; }
-    .bar-row:last-child { margin-bottom: 0; }
-    .bar-label {
-      display: flex;
-      justify-content: space-between;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 5px;
-    }
-    .bar-bg {
-      height: 8px;
-      background: #edf2ee;
-      border-radius: 99px;
-      overflow: hidden;
-    }
-    .bar-fill {
-      height: 100%;
-      background: var(--primary);
-      border-radius: 99px;
-    }
-    .lead-card {
-      background: var(--primary-soft);
-      border: 1.5px solid #b8dec5;
-      border-radius: 16px;
-      padding: 18px;
-      margin-bottom: 14px;
-    }
-    .lead-card h3 {
-      font-size: 16px;
-      font-weight: 800;
-      margin-bottom: 6px;
-    }
-    .lead-card p {
-      font-size: 13px;
-      color: var(--muted);
-      margin-bottom: 14px;
-      line-height: 1.45;
-    }
+    .bar-label { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 5px; }
+    .bar-bg { height: 8px; background: #edf2ee; border-radius: 99px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--primary); border-radius: 99px; }
+    .lead-card { background: var(--primary-soft); border: 1.5px solid #b8dec5; border-radius: 16px; padding: 18px; margin-bottom: 14px; }
+    .lead-card h3 { font-size: 16px; font-weight: 800; margin-bottom: 6px; }
+    .lead-card p { font-size: 13px; color: var(--muted); margin-bottom: 14px; line-height: 1.45; }
     .btn-whatsapp {
       width: 100%;
       background: #25d366;
@@ -421,39 +586,191 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
       text-decoration: none;
     }
     .restart-link {
-      display: block;
-      text-align: center;
-      margin-top: 16px;
-      font-size: 13px;
-      color: var(--muted);
-      text-decoration: underline;
-      cursor: pointer;
-      background: none;
-      border: none;
-      width: 100%;
+      display: block; text-align: center; margin-top: 16px; font-size: 13px;
+      color: var(--muted); text-decoration: underline; cursor: pointer; background: none; border: none; width: 100%;
+    }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .nav-links { display: none; }
+      .hero { padding: 36px 0 48px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 32px; }
+      .hero h1 { font-size: 32px; }
+      .grid-3 { grid-template-columns: 1fr; }
+      .food-grid { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
 </head>
 <body>
-  <div class="app-shell">
-    <div id="top-bar" class="top-bar" style="display:none;">
-      <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
-      <div class="nav-row">
-        <button id="back-btn" class="back-btn" onclick="goBack()">← Back</button>
-        <div class="brand">FibreScore</div>
-        <div id="step-label" class="step-label"></div>
+
+  <!-- ================= PRIMARY WEBSITE ================= -->
+  <div id="site-view">
+    <header class="navbar">
+      <div class="container nav-inner">
+        <a href="#" class="logo"><span class="logo-dot"></span>FibreScore</a>
+        <nav class="nav-links">
+          <a href="#why">Why Fibre</a>
+          <a href="#foods">Common Foods</a>
+          <a href="#how">How It Works</a>
+        </nav>
+        <div class="nav-actions">
+          <div class="lang-group">
+            <button class="lang-pill active" data-lang="en" onclick="setSiteLang('en')">EN</button>
+            <button class="lang-pill" data-lang="te" onclick="setSiteLang('te')">తె</button>
+            <button class="lang-pill" data-lang="hi" onclick="setSiteLang('hi')">हि</button>
+          </div>
+          <button class="btn-nav" onclick="startQuiz()" id="t-nav-cta">Take Quiz</button>
+        </div>
       </div>
-    </div>
+    </header>
 
-    <main id="content" class="content"></main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-badge" id="t-hero-badge">FREE INDIAN FOOD FIBRE GUIDE</span>
+          <h1 id="t-hero-title">Know the real fibre hiding in your daily Indian meals</h1>
+          <p id="t-hero-sub">Even after eating full home-cooked meals of rice, roti, idli, or chicken, most people fall short on daily fibre—leading to heaviness, bloating, and afternoon sleepiness.</p>
+          <div class="hero-cta-row">
+            <button class="btn-hero" onclick="startQuiz()" id="t-hero-cta">Take the 1-Min Quiz →</button>
+            <a href="#foods" class="btn-secondary" id="t-hero-sec">Check Common Foods</a>
+          </div>
+          <div class="hero-trust" id="t-hero-trust">Free • No login needed • Works for Veg, Egg & Non-Veg</div>
+        </div>
 
-    <div id="bottom-cta" class="bottom-cta" style="display:none;">
-      <button id="next-btn" class="btn-primary" onclick="goNext()">Next Step →</button>
-      <div id="cta-note" class="cta-note">Tap to continue · Can change later</div>
+        <div class="hero-visual">
+          <div class="visual-card">
+            <div style="font-size:13px;font-weight:800;color:var(--primary);margin-bottom:10px;letter-spacing:0.03em;">EVERYDAY FIBRE CHECK</div>
+            <div class="vc-row">
+              <div class="vc-left"><span>🍘</span> 2 Idlis</div>
+              <span class="vc-pill pill-low">~1.2g (Low)</span>
+            </div>
+            <div class="vc-row">
+              <div class="vc-left"><span>🍗</span> Chicken Curry</div>
+              <span class="vc-pill pill-low">0g Fibre</span>
+            </div>
+            <div class="vc-row">
+              <div class="vc-left"><span>🫓</span> 2 Wheat Rotis</div>
+              <span class="vc-pill pill-mid">~3.6g (Moderate)</span>
+            </div>
+            <div class="vc-row">
+              <div class="vc-left"><span>🍐</span> 1 Whole Guava</div>
+              <span class="vc-pill pill-good">~5.4g (High)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="why">
+      <div class="container">
+        <div class="section-head">
+          <h2>Why do full meals still leave you tired?</h2>
+          <p>Most Indian households focus on taste and filling stomachs—not how fast meals digest.</p>
+        </div>
+        <div class="grid-3">
+          <div class="info-card">
+            <span class="info-emoji">😴</span>
+            <h3>Sleepy after lunch?</h3>
+            <p>White rice, idli, and maida digest fast when there isn't enough fibre ahead of them, causing sudden energy drops 1–2 hours after eating.</p>
+          </div>
+          <div class="info-card">
+            <span class="info-emoji">😮‍💨</span>
+            <h3>Gas, bloating or heaviness?</h3>
+            <p>Your gut needs about 25–30g of daily fibre to move smoothly. Falling short makes even simple home food feel heavy.</p>
+          </div>
+          <div class="info-card">
+            <span class="info-emoji">🍗</span>
+            <h3>Protein ≠ Fibre</h3>
+            <p>Eggs, chicken, fish, and mutton give you great protein—but contain 0g of fibre. You still need plant fibre alongside them.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="foods">
+      <div class="container">
+        <div class="section-head">
+          <h2>Fibre in common Indian foods</h2>
+          <p>Quick reference values so you can see where your daily gap actually comes from.</p>
+        </div>
+        <div class="food-grid">
+          <div class="food-tile"><span class="em">🍘</span><h4>Idli</h4><span class="unit">1 piece</span><span class="grams">~0.6g</span></div>
+          <div class="food-tile"><span class="em">🥞</span><h4>Plain Dosa</h4><span class="unit">1 piece</span><span class="grams">~1.2g</span></div>
+          <div class="food-tile"><span class="em">🍚</span><h4>White Rice</h4><span class="unit">1 katori</span><span class="grams">~1.5g</span></div>
+          <div class="food-tile"><span class="em">🫓</span><h4>Wheat Roti</h4><span class="unit">1 piece</span><span class="grams">~1.8g</span></div>
+          <div class="food-tile"><span class="em">🍲</span><h4>Dal / Sambar</h4><span class="unit">1 katori</span><span class="grams">~3.0g</span></div>
+          <div class="food-tile"><span class="em">🥦</span><h4>Sabzi / Poriyal</h4><span class="unit">1 katori</span><span class="grams">~3.0g</span></div>
+          <div class="food-tile"><span class="em">🥚</span><h4>Eggs / Chicken</h4><span class="unit">1 serving</span><span class="grams">0g</span></div>
+          <div class="food-tile"><span class="em">🍐</span><h4>Whole Guava</h4><span class="unit">1 fruit</span><span class="grams">~5.4g</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="how">
+      <div class="container">
+        <div class="section-head">
+          <h2>How FibreScore works</h2>
+          <p>Built around real Indian plates—no weighing food or complicated tracking apps.</p>
+        </div>
+        <div class="grid-3">
+          <div class="info-card">
+            <span class="info-emoji">1️⃣</span>
+            <h3>Choose your meals</h3>
+            <p>Pick Veg, Eggetarian, or Non-Veg, then tap the exact breakfast, lunch, snack, and dinner foods you eat.</p>
+          </div>
+          <div class="info-card">
+            <span class="info-emoji">2️⃣</span>
+            <h3>Adjust your portions</h3>
+            <p>Eat 4 idlis or 2 dosas? Just tap the + / − buttons right on the card for an accurate count.</p>
+          </div>
+          <div class="info-card">
+            <span class="info-emoji">3️⃣</span>
+            <h3>Get your FibreScore</h3>
+            <p>See your 0–100 score, exact daily gram gap, and simple home-food swaps to feel lighter every day.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta-banner">
+          <h2>Ready to check your daily FibreScore?</h2>
+          <p>It takes about 1 minute, requires no sign-up, and shows how close your everyday food is to your body's target.</p>
+          <button class="btn-white" onclick="startQuiz()">Start Free Quiz →</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container">
+        <strong>FibreScore</strong> · Educational Indian Food Fibre Calculator & Guide<br/>
+        <span style="display:inline-block;margin-top:6px;">Estimates are approximate household averages and do not replace medical advice.</span>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ================= QUIZ VIEW ================= -->
+  <div id="quiz-view">
+    <div class="app-shell">
+      <div id="top-bar" class="top-bar">
+        <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+        <div class="nav-row">
+          <button id="back-btn" class="back-btn" onclick="goBack()">← Back</button>
+          <div class="brand" style="font-weight:800;font-size:15px;color:var(--primary);">FibreScore</div>
+          <button class="back-btn" onclick="exitQuiz()" style="padding-right:0;">✕ Exit</button>
+        </div>
+      </div>
+
+      <main id="quiz-content" class="quiz-content"></main>
+
+      <div id="bottom-cta" class="bottom-cta" style="display:none;">
+        <button id="next-btn" class="btn-primary" onclick="goNext()">Next Step →</button>
+        <div class="cta-note">Tap to continue · Can change later</div>
+      </div>
     </div>
   </div>
 
@@ -461,19 +778,49 @@
     // Optional: Paste your Google Apps Script Web App URL here to save leads automatically
     const LEAD_WEBHOOK_URL = "";
 
+    const SITE_COPY = {
+      en: {
+        navCta: "Take Quiz",
+        badge: "FREE INDIAN FOOD FIBRE GUIDE",
+        title: "Know the real fibre hiding in your daily Indian meals",
+        sub: "Even after eating full home-cooked meals of rice, roti, idli, or chicken, most people fall short on daily fibre—leading to heaviness, bloating, and afternoon sleepiness.",
+        cta: "Take the 1-Min Quiz →",
+        sec: "Check Common Foods",
+        trust: "Free • No login needed • Works for Veg, Egg & Non-Veg"
+      },
+      te: {
+        navCta: "క్విజ్ స్టార్ట్",
+        badge: "ఉచిత భారతీయ ఆహార ఫైబర్ గైడ్",
+        title: "మీ రోజువారీ భోజనంలో నిజంగా ఎంత ఫైబర్ ఉందో తెలుసుకోండి",
+        sub: "అన్నం, రొట్టె, ఇడ్లీ లేదా చికెన్ కడుపునిండా తిన్నా కూడా చాలామందిలో ఫైబర్ తక్కువగా ఉంటుంది—దానివల్ల బరువుగా, గ్యాస్‌గా మరియు మధ్యాహ్నం నిద్రగా అనిపిస్తుంది.",
+        cta: "1 నిమిషం క్విజ్ స్టార్ట్ →",
+        sec: "సాధారణ ఆహారాలు చూడండి",
+        trust: "ఉచితం • లాగిన్ అవసరం లేదు • వెజ్, ఎగ్ & నాన్-వెజ్"
+      },
+      hi: {
+        navCta: "क्विज़ शुरू करें",
+        badge: "मुफ़्त भारतीय भोजन फाइबर गाइड",
+        title: "जानिए आपके रोज़ के खाने में असल में कितना फाइबर है",
+        sub: "चावल, रोटी, इडली या चिकन पेट भर खाने के बाद भी ज़्यादातर लोगों में फाइबर कम रह जाता है—जिससे भारीपन, गैस और दोपहर में नींद महसूस होती है।",
+        cta: "1 मिनट क्विज़ शुरू करें →",
+        sec: "आम भोजन देखें",
+        trust: "मुफ़्त • लॉगिन नहीं चाहिए • वेज, अंडा और नॉन-वेज"
+      }
+    };
+
     const state = {
       lang: "en",
-      screen: "welcome",
+      screen: "diet",
       history: [],
-      diet: "", // veg | egg | nonveg
+      diet: "",
       bfastHabit: "",
       bfastStyle: "",
-      bfastItems: {}, // id -> qty
+      bfastItems: {},
       midMorning: [],
       energy1130: "",
       lunchHabit: "",
-      lunchBase: {}, // id -> qty
-      lunchSides: {}, // id -> qty
+      lunchBase: {},
+      lunchSides: {},
       postLunch: "",
       eveningSnack: "",
       dinnerStyle: "",
@@ -483,46 +830,37 @@
       age: "",
       height: "",
       weight: "",
-      nonVegCount: 0,
       leadSubmitted: false
     };
 
-    const WELCOME_COPY = {
-      en: {
-        badge: "FREE • TAKES 1 MINUTE",
-        title: "Is your daily food giving you enough fibre?",
-        sub: "Even after eating full home-cooked meals, many of us feel <strong>heavy, sleepy, or bloated</strong>. Check your meal score in 1 minute.",
-        p1: "Pick your daily rice, roti, idli, dosa & sabzi",
-        p2: "Works for Veg, Egg & Non-Veg meals",
-        p3: "Simple result you can understand & share",
-        cta: "Start Free Check →",
-        note: "No login needed • 100% Free"
-      },
-      te: {
-        badge: "ఉచితం • 1 నిమిషం మాత్రమే",
-        title: "మీ రోజువారీ భోజనంలో తగినంత ఫైబర్ ఉందా?",
-        sub: "ఇంట్లో వండిన భోజనం కడుపునిండా తిన్నా కూడా <strong>బరువుగా, నిద్రగా లేదా గ్యాస్‌గా</strong> అనిపిస్తుందా? 1 నిమిషంలో మీ స్కోర్ చెక్ చేసుకోండి.",
-        p1: "మీరు తినే అన్నం, రొట్టె, ఇడ్లీ, దోస & కూరలను ఎంచుకోండి",
-        p2: "వెజ్, ఎగ్ & నాన్-వెజ్ భోజనాలకు పనిచేస్తుంది",
-        p3: "అర్థం చేసుకోవడానికి & షేర్ చేయడానికి సులువైన రిజల్ట్",
-        cta: "ఉచితంగా చెక్ చేయండి →",
-        note: "లాగిన్ అవసరం లేదు • పూర్తిగా ఉచితం"
-      },
-      hi: {
-        badge: "मुफ़्त • सिर्फ़ 1 मिनट",
-        title: "क्या आपके रोज़ के खाने में पूरा फाइबर है?",
-        sub: "घर का पेट भर खाना खाने के बाद भी कई बार <strong>भारीपन, नींद या गैस</strong> महसूस होती है। 1 मिनट में अपना स्कोर चेक करें।",
-        p1: "अपना रोज़ का चावल, रोटी, इडली, डोसा और सब्ज़ी चुनें",
-        p2: "वेज, अंडा और नॉन-वेज खाने के लिए",
-        p3: "आसान रिज़ल्ट जिसे समझना और शेयर करना सरल है",
-        cta: "मुफ़्त चेक शुरू करें →",
-        note: "लॉगिन की ज़रूरत नहीं • 100% मुफ़्त"
-      }
-    };
-
-    function setLang(l) {
+    function setSiteLang(l) {
       state.lang = l;
-      render();
+      document.querySelectorAll(".lang-pill").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.lang === l);
+      });
+      const c = SITE_COPY[l];
+      document.getElementById("t-nav-cta").textContent = c.navCta;
+      document.getElementById("t-hero-badge").textContent = c.badge;
+      document.getElementById("t-hero-title").textContent = c.title;
+      document.getElementById("t-hero-sub").textContent = c.sub;
+      document.getElementById("t-hero-cta").textContent = c.cta;
+      document.getElementById("t-hero-sec").textContent = c.sec;
+      document.getElementById("t-hero-trust").textContent = c.trust;
+    }
+
+    function startQuiz() {
+      document.getElementById("site-view").style.display = "none";
+      document.getElementById("quiz-view").style.display = "flex";
+      state.screen = "diet";
+      state.history = [];
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    function exitQuiz() {
+      document.getElementById("quiz-view").style.display = "none";
+      document.getElementById("site-view").style.display = "block";
+      window.scrollTo({ top: 0, behavior: "instant" });
     }
 
     // Food Catalog
@@ -587,24 +925,21 @@
     ];
 
     function setScreen(next, pushHistory = true) {
-      if (pushHistory && state.screen !== "welcome" && state.screen !== "loading") {
+      if (pushHistory && state.screen !== "loading") {
         state.history.push(state.screen);
       }
       state.screen = next;
-      render();
+      renderQuiz();
       window.scrollTo({ top: 0, behavior: "instant" });
     }
 
     function goBack() {
-      const prev = state.history.pop() || "welcome";
-      state.screen = prev;
-      render();
-    }
-
-    function getStepProgress() {
-      const idx = STEP_ORDER.indexOf(state.screen);
-      if (idx === -1) return 100;
-      return Math.round(((idx + 1) / STEP_ORDER.length) * 100);
+      if (state.history.length === 0) {
+        exitQuiz();
+        return;
+      }
+      state.screen = state.history.pop();
+      renderQuiz();
     }
 
     function renderStepperCard(item, storeKey) {
@@ -630,25 +965,22 @@
     }
 
     function toggleStepperItem(storeKey, id, defQty) {
-      if (state[storeKey][id]) {
-        delete state[storeKey][id];
-      } else {
-        state[storeKey][id] = defQty;
-      }
-      render();
+      if (state[storeKey][id]) delete state[storeKey][id];
+      else state[storeKey][id] = defQty;
+      renderQuiz();
     }
 
     function changeQty(storeKey, id, delta, maxQty) {
       const next = (state[storeKey][id] || 0) + delta;
       if (next <= 0) delete state[storeKey][id];
       else state[storeKey][id] = Math.min(maxQty, next);
-      render();
+      renderQuiz();
     }
 
     function pickSingle(key, val, nextScreen) {
       state[key] = val;
       if (nextScreen) setScreen(nextScreen);
-      else render();
+      else renderQuiz();
     }
 
     function toggleMulti(key, val) {
@@ -656,7 +988,7 @@
       const idx = arr.indexOf(val);
       if (idx > -1) arr.splice(idx, 1);
       else arr.push(val);
-      render();
+      renderQuiz();
     }
 
     function goNext() {
@@ -669,10 +1001,9 @@
     }
 
     function startCalculation() {
-      const age = parseInt(document.getElementById("inp-age").value || "30", 10);
-      const height = parseInt(document.getElementById("inp-height").value || "170", 10);
-      const weight = parseInt(document.getElementById("inp-weight").value || "72", 10);
-      state.age = age; state.height = height; state.weight = weight;
+      state.age = parseInt(document.getElementById("inp-age").value || "30", 10);
+      state.height = parseInt(document.getElementById("inp-height").value || "170", 10);
+      state.weight = parseInt(document.getElementById("inp-weight").value || "72", 10);
 
       setScreen("loading", false);
       const msgs = [
@@ -739,14 +1070,11 @@
       const din = dinMap[state.dinnerStyle] || { g: 0, pen: 0 };
 
       const timingBonus = state.preMealTiming === "always" ? 4 : (state.preMealTiming === "sometimes" ? 2 : 0);
-
       const lunchFiber = lunchBaseRes.fiber + lunchSideRes.fiber;
       const totalFiber = Number((bfastRes.fiber + midFiber + lunchFiber + eve.g + din.g).toFixed(1));
       const gap = Math.max(0, Number((target - totalFiber).toFixed(1)));
-
       const rawScore = (totalFiber / target) * 100 + eve.pen + din.pen + timingBonus;
       const finalScore = Math.max(18, Math.min(94, Math.round(rawScore)));
-
       const animalCount = bfastRes.animalCount + lunchBaseRes.animalCount + lunchSideRes.animalCount + (eve.animal || 0) + (din.animal || 0);
 
       return {
@@ -767,124 +1095,40 @@
       if (!name || phone.length < 10) return;
 
       const payload = {
-        name, phone,
-        lang: state.lang,
-        score: stats.finalScore,
-        gap_g: stats.gap,
-        diet: state.diet,
-        gender: state.gender,
-        age: state.age,
-        height: state.height,
-        weight: state.weight
+        name, phone, lang: state.lang,
+        score: stats.finalScore, gap_g: stats.gap, diet: state.diet,
+        gender: state.gender, age: state.age, height: state.height, weight: state.weight
       };
 
       if (LEAD_WEBHOOK_URL) {
         try {
           await fetch(LEAD_WEBHOOK_URL, {
-            method: "POST",
-            mode: "no-cors",
+            method: "POST", mode: "no-cors",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(payload)
           });
         } catch (err) {}
       }
-
       state.leadSubmitted = true;
-      render();
+      renderQuiz();
     }
 
-    function render() {
-      const content = document.getElementById("content");
-      const topBar = document.getElementById("top-bar");
+    function renderQuiz() {
+      const content = document.getElementById("quiz-content");
       const bottomCta = document.getElementById("bottom-cta");
       const nextBtn = document.getElementById("next-btn");
-      const stepLabel = document.getElementById("step-label");
       const progressFill = document.getElementById("progress-fill");
 
-      topBar.style.display = "none";
-      bottomCta.style.display = "none";
-      nextBtn.disabled = false;
-      nextBtn.textContent = "Next Step →";
+      const idx = STEP_ORDER.indexOf(state.screen);
+      progressFill.style.width = idx >= 0 ? `${Math.round(((idx + 1) / STEP_ORDER.length) * 100)}%` : "100%";
 
-      const showChrome = (showCta = false) => {
-        topBar.style.display = "block";
-        const idx = STEP_ORDER.indexOf(state.screen);
-        stepLabel.textContent = idx >= 0 ? `Step ${idx + 1} of ${STEP_ORDER.length}` : "";
-        progressFill.style.width = `${getStepProgress()}%`;
-        bottomCta.style.display = showCta ? "block" : "none";
-      };
+      bottomCta.style.display = "none";
+      nextBtn.textContent = "Next Step →";
 
       const filterDiet = (arr) => arr.filter(i => i.diet.includes(state.diet || "veg"));
 
       switch (state.screen) {
-        case "welcome": {
-          const c = WELCOME_COPY[state.lang || "en"];
-          const langBtn = (code, label) => `
-            <button type="button" onclick="setLang('${code}')" style="
-              padding:7px 14px;
-              border-radius:99px;
-              border:1.5px solid ${state.lang===code ? '#156534' : '#d8e2db'};
-              background:${state.lang===code ? '#156534' : '#ffffff'};
-              color:${state.lang===code ? '#ffffff' : '#324438'};
-              font-size:13px;
-              font-weight:700;
-              cursor:pointer;
-            ">${label}</button>
-          `;
-
-          content.innerHTML = `
-            <div style="padding-top:4px; text-align:center;">
-              <div style="display:flex; justify-content:center; gap:8px; margin-bottom:16px;">
-                ${langBtn('en', 'English')}
-                ${langBtn('te', 'తెలుగు')}
-                ${langBtn('hi', 'हिन्दी')}
-              </div>
-
-              <div style="background:linear-gradient(135deg,#fff3d6 0%,#e6f5ea 100%); border-radius:22px; padding:22px 16px; margin-bottom:20px; border:1px solid #d7e8dc;">
-                <div style="font-size:48px; line-height:1.2; letter-spacing:4px; margin-bottom:10px;">
-                  🍚 🫓 🥗
-                </div>
-                <div style="display:inline-block; background:#156534; color:#fff; font-size:12px; font-weight:700; padding:5px 14px; border-radius:99px;">
-                  ${c.badge}
-                </div>
-              </div>
-
-              <h1 style="font-size:26px; line-height:1.28; margin-bottom:10px; color:#112418;">
-                ${c.title}
-              </h1>
-
-              <p style="font-size:15px; color:#4b5e52; line-height:1.5; margin-bottom:22px;">
-                ${c.sub}
-              </p>
-
-              <div style="display:grid; gap:10px; text-align:left; margin-bottom:24px;">
-                <div style="display:flex; align-items:center; gap:12px; padding:13px 14px; background:#f8faf8; border:1px solid #e2e8e4; border-radius:14px; font-size:14px; font-weight:600; color:#112418;">
-                  <span style="font-size:22px;">🍛</span>
-                  <span>${c.p1}</span>
-                </div>
-                <div style="display:flex; align-items:center; gap:12px; padding:13px 14px; background:#f8faf8; border:1px solid #e2e8e4; border-radius:14px; font-size:14px; font-weight:600; color:#112418;">
-                  <span style="font-size:22px;">🟢</span>
-                  <span>${c.p2}</span>
-                </div>
-                <div style="display:flex; align-items:center; gap:12px; padding:13px 14px; background:#f8faf8; border:1px solid #e2e8e4; border-radius:14px; font-size:14px; font-weight:600; color:#112418;">
-                  <span style="font-size:22px;">📱</span>
-                  <span>${c.p3}</span>
-                </div>
-              </div>
-
-              <button class="btn-primary" style="font-size:17px; padding:17px; border-radius:16px; box-shadow:0 6px 16px rgba(21,101,52,0.22);" onclick="setScreen('diet')">
-                ${c.cta}
-              </button>
-              <p class="cta-note" style="font-size:13px; margin-top:10px;">
-                ${c.note}
-              </p>
-            </div>
-          `;
-          break;
-        }
-
         case "diet":
-          showChrome(false);
           content.innerHTML = `
             <h1>What is your usual diet?</h1>
             <p class="subtitle">We'll tailor all food cards to match what you eat.</p>
@@ -905,32 +1149,24 @@
           break;
 
         case "bfastHabit":
-          showChrome(false);
           content.innerHTML = `
             <h1>Do you usually eat breakfast?</h1>
             <p class="subtitle">Your morning meal sets the tone for your energy all day.</p>
             <div class="card-list">
               <button class="option-card" onclick="pickSingle('bfastHabit','daily','bfastStyle')">
-                <div class="card-emoji">☀️</div>
-                <div class="card-body"><div class="card-title">Yes, daily</div></div>
-                <div class="check-circle">→</div>
+                <div class="card-emoji">☀️</div><div class="card-body"><div class="card-title">Yes, daily</div></div><div class="check-circle">→</div>
               </button>
               <button class="option-card" onclick="pickSingle('bfastHabit','sometimes','bfastStyle')">
-                <div class="card-emoji">⏱️</div>
-                <div class="card-body"><div class="card-title">Sometimes (3–4x/week)</div></div>
-                <div class="check-circle">→</div>
+                <div class="card-emoji">⏱️</div><div class="card-body"><div class="card-title">Sometimes (3–4x/week)</div></div><div class="check-circle">→</div>
               </button>
               <button class="option-card" onclick="pickSingle('bfastHabit','skip','midMorning')">
-                <div class="card-emoji">⏭️</div>
-                <div class="card-body"><div class="card-title">I usually skip breakfast</div></div>
-                <div class="check-circle">→</div>
+                <div class="card-emoji">⏭️</div><div class="card-body"><div class="card-title">I usually skip breakfast</div></div><div class="check-circle">→</div>
               </button>
             </div>
           `;
           break;
 
         case "bfastStyle":
-          showChrome(false);
           content.innerHTML = `
             <h1>Pick your usual breakfast style</h1>
             <p class="subtitle">Choose the one that looks closest to most mornings.</p>
@@ -952,19 +1188,17 @@
           break;
 
         case "bfastItems":
-          showChrome(true);
+          bottomCta.style.display = "block";
           const bList = filterDiet(BFAST_FOODS[state.bfastStyle] || BFAST_FOODS.south);
           content.innerHTML = `
             <h1>What's on your breakfast plate?</h1>
             <p class="subtitle">Tap items and adjust quantities with + / −.</p>
-            <div class="card-list">
-              ${bList.map(i => renderStepperCard(i, "bfastItems")).join("")}
-            </div>
+            <div class="card-list">${bList.map(i => renderStepperCard(i, "bfastItems")).join("")}</div>
           `;
           break;
 
         case "midMorning":
-          showChrome(true);
+          bottomCta.style.display = "block";
           content.innerHTML = `
             <h1>Between breakfast & lunch?</h1>
             <p class="subtitle">Select everything you usually have.</p>
@@ -977,8 +1211,7 @@
                 ["none","➖","Nothing"]
               ].map(([id,em,t]) => `
                 <button class="option-card ${state.midMorning.includes(id)?'selected':''}" onclick="toggleMulti('midMorning','${id}')">
-                  <div class="card-emoji">${em}</div>
-                  <div class="card-body"><div class="card-title">${t}</div></div>
+                  <div class="card-emoji">${em}</div><div class="card-body"><div class="card-title">${t}</div></div>
                   <div class="check-circle">${state.midMorning.includes(id)?'✓':'+'}</div>
                 </button>
               `).join("")}
@@ -987,7 +1220,6 @@
           break;
 
         case "energy1130":
-          showChrome(false);
           content.innerHTML = `
             <h1>How's your energy around 11:30 AM?</h1>
             <p class="subtitle">Morning carb dips often show up before lunch.</p>
@@ -1006,7 +1238,6 @@
           break;
 
         case "lunchHabit":
-          showChrome(false);
           content.innerHTML = `
             <h1>Do you have a proper lunch?</h1>
             <p class="subtitle">Pick your most typical weekday lunch.</p>
@@ -1025,32 +1256,27 @@
           break;
 
         case "lunchBase":
-          showChrome(true);
+          bottomCta.style.display = "block";
           content.innerHTML = `
             <h1>What is the base of your lunch?</h1>
             <p class="subtitle">Select items and adjust quantity.</p>
-            <div class="card-list">
-              ${filterDiet(LUNCH_BASE_FOODS).map(i => renderStepperCard(i, "lunchBase")).join("")}
-            </div>
+            <div class="card-list">${filterDiet(LUNCH_BASE_FOODS).map(i => renderStepperCard(i, "lunchBase")).join("")}</div>
           `;
           break;
 
         case "lunchSides":
-          showChrome(true);
+          bottomCta.style.display = "block";
           content.innerHTML = `
             <h1>What sides go with your lunch?</h1>
             <p class="subtitle">Tap all that apply and set portions.</p>
-            <div class="card-list">
-              ${filterDiet(LUNCH_SIDE_FOODS).map(i => renderStepperCard(i, "lunchSides")).join("")}
-            </div>
+            <div class="card-list">${filterDiet(LUNCH_SIDE_FOODS).map(i => renderStepperCard(i, "lunchSides")).join("")}</div>
           `;
           break;
 
         case "postLunch":
-          showChrome(false);
           content.innerHTML = `
             <h1>1–2 hours after lunch, how do you feel?</h1>
-            <p class="subtitle">Post-meal heaviness is a key fiber signal.</p>
+            <p class="subtitle">Post-meal heaviness is a key fibre signal.</p>
             <div class="card-list">
               <button class="option-card" onclick="pickSingle('postLunch','crash','eveningSnack')">
                 <div class="card-emoji">😴</div><div class="card-body"><div class="card-title">Sleepy / heavy eyelids</div></div><div class="check-circle">→</div>
@@ -1066,7 +1292,6 @@
           break;
 
         case "eveningSnack":
-          showChrome(false);
           const snacks = [
             ["samosa","🥟","Samosa / Puff / Chips / Bakery", ["veg","egg","nonveg"]],
             ["biscuits","🍪","Biscuits / Rusk with Chai", ["veg","egg","nonveg"]],
@@ -1075,7 +1300,6 @@
             ["fruits","🍎","Whole Fruits", ["veg","egg","nonveg"]],
             ["none","➖","Nothing", ["veg","egg","nonveg"]]
           ].filter(s => s[3].includes(state.diet || "veg"));
-
           content.innerHTML = `
             <h1>Typical evening snack?</h1>
             <p class="subtitle">Around 4 PM – 6 PM.</p>
@@ -1090,15 +1314,13 @@
           break;
 
         case "dinnerStyle":
-          showChrome(false);
           const dinners = [
             ["light","🫓","Light (2 Rotis / Dosa + Sabzi)", ["veg","egg","nonveg"]],
             ["rice","🍚","Rice-based dinner", ["veg","egg","nonveg"]],
             ["nv_dinner","🍗","Non-Veg Dinner (Chicken/Fish + Roti/Rice)", ["nonveg"]],
             ["soup","🥗","Soup / Salad / Oats", ["veg","egg","nonveg"]],
-            ["heavy","🛵","Heavy / Late dinner or Swiggy/Zomato", ["veg","egg","nonveg"]]
+            ["heavy","🛵","Heavy / Late dinner or outside food", ["veg","egg","nonveg"]]
           ].filter(d => d[3].includes(state.diet || "veg"));
-
           content.innerHTML = `
             <h1>What does dinner usually look like?</h1>
             <p class="subtitle">Your last meal of the day.</p>
@@ -1113,10 +1335,9 @@
           break;
 
         case "preMealTiming":
-          showChrome(false);
           content.innerHTML = `
-            <h1>Do you eat salad or fiber 10–15 mins BEFORE your meal?</h1>
-            <p class="subtitle">Pre-meal fiber slows down glucose spikes from rice and roti.</p>
+            <h1>Do you eat salad or fibre 10–15 mins BEFORE your meal?</h1>
+            <p class="subtitle">Pre-meal fibre slows down sugar spikes from rice and roti.</p>
             <div class="card-list">
               <button class="option-card" onclick="pickSingle('preMealTiming','always','digestion')">
                 <div class="card-emoji">✅</div><div class="card-body"><div class="card-title">Yes, always</div></div><div class="check-circle">→</div>
@@ -1132,7 +1353,6 @@
           break;
 
         case "digestion":
-          showChrome(false);
           content.innerHTML = `
             <h1>How often does your digestion feel off?</h1>
             <p class="subtitle">Irregularity, bloating, or post-meal heaviness.</p>
@@ -1151,17 +1371,17 @@
           break;
 
         case "calibration":
-          showChrome(true);
+          bottomCta.style.display = "block";
           nextBtn.textContent = "Calculate My FibreScore →";
           content.innerHTML = `
             <h1>Almost done! Calibrate your target</h1>
-            <p class="subtitle">Your exact daily fiber target depends on your body profile. Add these quick details for a personalized score.</p>
+            <p class="subtitle">Add these quick details so we can calculate your personal daily fibre target.</p>
             <div class="form-grid">
               <div class="field">
                 <label>Gender</label>
                 <div class="toggle-row">
-                  <button type="button" class="toggle-btn ${state.gender==='Male'?'active':''}" onclick="state.gender='Male';render()">Male</button>
-                  <button type="button" class="toggle-btn ${state.gender==='Female'?'active':''}" onclick="state.gender='Female';render()">Female</button>
+                  <button type="button" class="toggle-btn ${state.gender==='Male'?'active':''}" onclick="state.gender='Male';renderQuiz()">Male</button>
+                  <button type="button" class="toggle-btn ${state.gender==='Female'?'active':''}" onclick="state.gender='Female';renderQuiz()">Female</button>
                 </div>
               </div>
               <div class="field">
@@ -1205,7 +1425,7 @@
           )}`;
 
           content.innerHTML = `
-            <div class="brand" style="text-align:center;margin-bottom:14px;">YOUR FIBRESCORE RESULT</div>
+            <div style="text-align:center;font-weight:800;font-size:13px;color:var(--primary);margin-bottom:14px;">YOUR FIBRESCORE RESULT</div>
             <div class="score-hero">
               <div class="score-num" style="color:${tier.color}">${stats.finalScore}<span style="font-size:22px;color:var(--muted)">/100</span></div>
               <div class="score-pill" style="background:${tier.color}">${tier.label}</div>
@@ -1219,12 +1439,12 @@
 
             ${stats.animalCount >= 2 ? `
               <div class="insight-banner">
-                <strong>High Protein, Zero Fiber Trap:</strong> Eggs, chicken, fish, and mutton give you protein—but contain <strong>0g of fiber</strong>. Without plant fiber ahead of heavy meals, digestion slows down and energy dips faster.
+                <strong>High Protein, Zero Fibre Trap:</strong> Eggs, chicken, fish, and mutton give you protein—but contain <strong>0g of fibre</strong>. Without plant fibre ahead of heavy meals, digestion slows down and energy dips faster.
               </div>
             ` : ''}
 
             <div class="breakdown">
-              <h3>Meal-by-Meal Fiber Breakdown</h3>
+              <h3>Meal-by-Meal Fibre Breakdown</h3>
               <div class="bar-row">
                 <div class="bar-label"><span>Breakfast</span><span>~${stats.bfastFiber}g</span></div>
                 <div class="bar-bg"><div class="bar-fill" style="width:${Math.min(100, (stats.bfastFiber/10)*100)}%"></div></div>
@@ -1241,8 +1461,8 @@
 
             <div class="lead-card">
               ${!state.leadSubmitted ? `
-                <h3>Get your 7-Day Fiber Swap Plan</h3>
-                <p>We'll send simple ${state.diet === 'veg' ? 'Veg' : state.diet === 'egg' ? 'Eggetarian' : 'Non-Veg'} meal swaps on WhatsApp to close your ${stats.gap}g gap—without starving or changing your home food.</p>
+                <h3>Get your 7-Day Fibre Swap Plan</h3>
+                <p>We'll send simple ${state.diet === 'veg' ? 'Veg' : state.diet === 'egg' ? 'Eggetarian' : 'Non-Veg'} meal swaps on WhatsApp to close your ${stats.gap}g gap—without changing your home food.</p>
                 <form onsubmit="submitLead(event, ${JSON.stringify(stats).replace(/"/g, '&quot;')})" class="form-grid" style="gap:10px;">
                   <div class="field"><input id="lead-name" type="text" placeholder="First Name" required /></div>
                   <div class="field"><input id="lead-phone" type="tel" placeholder="WhatsApp Number (10 digits)" required /></div>
@@ -1250,20 +1470,18 @@
                 </form>
               ` : `
                 <h3>You're in! 🎉</h3>
-                <p style="margin-bottom:0;">Your personalized <strong>7-Day ${state.diet === 'veg' ? 'Veg' : state.diet === 'egg' ? 'Eggetarian' : 'Non-Veg'} Fiber Reset</strong> is queued for your WhatsApp.</p>
+                <p style="margin-bottom:0;">Your personalized <strong>7-Day ${state.diet === 'veg' ? 'Veg' : state.diet === 'egg' ? 'Eggetarian' : 'Non-Veg'} Fibre Reset</strong> is queued for your WhatsApp.</p>
               `}
             </div>
 
             <a class="btn-whatsapp" href="${waShareUrl}" target="_blank" rel="noopener">
               Share My ${stats.finalScore}/100 Score on WhatsApp
             </a>
-            <button class="restart-link" onclick="location.reload()">Take the quiz again</button>
+            <button class="restart-link" onclick="exitQuiz()">Back to FibreScore Home</button>
           `;
           break;
       }
     }
-
-    render();
   </script>
 </body>
 </html>
