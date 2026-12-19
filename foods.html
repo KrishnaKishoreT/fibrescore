@@ -376,6 +376,9 @@
     }
     .empty-card h3 { font-size: 17px; font-weight: 800; margin-bottom: 6px; }
     .empty-card p { font-size: 13.5px; color: var(--muted); margin-bottom: 16px; }
+    .card-footer-link { display: flex; justify-content: flex-end; margin-top: 10px; }
+.link-fullpage { font-size: 13px; font-weight: 700; color: var(--primary, #156534); text-decoration: none; }
+.link-fullpage:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
@@ -4593,6 +4596,9 @@
             </div>
 
             <div class="tip-box">💡 <strong>Tip:</strong> ${f.tip}</div>
+            <div class="card-footer-link">
+              <a class="link-fullpage" href="/foods/${String(f.id).toLowerCase().replace(/_/g, '-')}">View full card & share →</a>
+            </div>
           </article>
         `;
 
