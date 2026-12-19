@@ -1112,7 +1112,214 @@
       state.leadSubmitted = true;
       renderQuiz();
     }
+function drawRoundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
 
+    function loadImg(url) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        img.onload = () => resolve(img);
+        img.onerror = () => resolve(null);
+        img.src = url;
+      });
+    }
+
+    async function shareScoreCard(stats) {
+      const btn = document.getElementById("wa-share-btn");
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "Creating your score card...";
+      }
+
+      try {
+        const canvas = document.createElement("canvas");
+        canvas.width = 1080;
+        canvas.height = 1350; // 4:5 portrait format for WhatsApp
+        const ctx = canvas.getContext("2d");
+
+        const tier = stats.finalScore < 45
+          ? { label: "Severely Low", color: "#d93025" }
+          : stats.finalScore <= 70
+          ? { label: "Below Target", color: "#e67c00" }
+          : { label: "Good Foundation", color: "#1e8e3e" };
+
+        // Background
+        const bgGrad = ctx.createLinearGradient(0, 0, 1080, 1350);
+        bgGrad.addColorStop(0, "#f2f8f4");
+        bgGrad.addColorStop(1, "#e7f3eb");
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, 1080, 1350);
+
+        // Main white card
+        ctx.save();
+        ctx.shadowColor = "rgba(17, 36, 24, 0.08)";
+        ctx.shadowBlur = 40;
+        ctx.shadowOffsetY = 12;
+        ctx.fillStyle = "#ffffff";
+        drawRoundRect(ctx, 64, 64, 952, 1060, 44);
+        ctx.fill();
+        ctx.restore();
+
+        // Top logo
+        ctx.fillStyle = "#156534";
+        ctx.beginPath();
+        ctx.arc(136, 152, 14, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.font = "800 44px Inter, -apple-system, sans-serif";
+        ctx.fillStyle = "#156534";
+        ctx.fillText("FibreScore", 166, 168);
+
+        // Pill: MY DAILY FIBRE REPORT
+        ctx.fillStyle = "#ecf7f0";
+        drawRoundRect(ctx, 122, 198, 360, 48, 24);
+        ctx.fill();
+        ctx.font = "700 22px Inter, -apple-system, sans-serif";
+        ctx.fillStyle = "#156534";
+        ctx.fillText("MY DAILY FIBRE REPORT", 150, 230);
+
+        // Divider
+        ctx.strokeStyle = "#e8eeea";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(122, 286);
+        ctx.lineTo(958, 286);
+        ctx.stroke();
+
+        // Score number
+        ctx.font = "800 168px Inter, -apple-system, sans-serif";
+        ctx.fillStyle = tier.color;
+        ctx.fillText(`${stats.finalScore}`, 118, 456);
+        const scoreWidth = ctx.measureText(`${stats.finalScore}`).width;
+        ctx.font = "700 72px Inter, -apple-system, sans-serif";
+        ctx.fillStyle = "#5a6d61";
+        ctx.fillText("/100", 126 + scoreWidth, 456);
+
+        // Tier pill
+        ctx.fillStyle = tier.color;
+        ctx.font = "700 32px Inter, -apple-system, sans-serif";
+        const pillTextW = ctx.measureText(tier.label).width;
+        drawRoundRect(ctx, 122, 488, pillTextW + 64, 64, 32);
+        ctx.fill();
+        ctx.fillStyle = "#ffffff";
+        ctx.fillText(tier.label, 154, 531);
+
+        // Summary sentence
+        ctx.fillStyle = "#112418";
+        ctx.font = "600 34px Inter, -apple-system, sans-serif";
+        const line1 = `I am getting ~${stats.totalFiber}g of my ${stats.target}g daily target`;
+        const line2 = stats.gap > 0
+          ? `— missing ${stats.gap}g of fibre every day.`
+          : `— hitting my daily fibre target!`;
+        ctx.fillText(line1, 122, 622);
+        ctx.fillText(line2, 122, 670);
+
+        // Meal breakdown bars
+        const bars = [
+          { label: "Breakfast", val: stats.bfastFiber, max: 10, y: 742 },
+          { label: "Lunch", val: stats.lunchFiber, max: 12, y: 842 },
+          { label: "Snacks & Dinner", val: stats.otherFiber, max: 12, y: 942 }
+        ];
+
+        bars.forEach(b => {
+          ctx.fillStyle = "#112418";
+          ctx.font = "700 28px Inter, -apple-system, sans-serif";
+          ctx.fillText(b.label, 122, b.y);
+          ctx.textAlign = "right";
+          ctx.fillText(`~${b.val}g`, 958, b.y);
+          ctx.textAlign = "left";
+
+          ctx.fillStyle = "#edf2ee";
+          drawRoundRect(ctx, 122, b.y + 18, 836, 24, 12);
+          ctx.fill();
+
+          const pct = Math.max(0.06, Math.min(1, b.val / b.max));
+          ctx.fillStyle = "#156534";
+          drawRoundRect(ctx, 122, b.y + 18, Math.round(836 * pct), 24, 12);
+          ctx.fill();
+        });
+
+        // Equivalent callout box
+        ctx.fillStyle = "#fff8ea";
+        drawRoundRect(ctx, 122, 1018, 836, 72, 20);
+        ctx.fill();
+        ctx.strokeStyle = "#f2dfb8";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.fillStyle = "#5c3b00";
+        ctx.font = "600 26px Inter, -apple-system, sans-serif";
+        const eqText = stats.gap > 0
+          ? `Equal to ~${stats.saladBowls} extra bowls of salad or ${stats.guavas} guavas daily`
+          : `Great job! Keep pairing fibre before heavy meals.`;
+        ctx.textAlign = "center";
+        ctx.fillText(eqText, 540, 1064);
+        ctx.textAlign = "left";
+
+        // Bottom green footer strip
+        ctx.fillStyle = "#156534";
+        ctx.fillRect(0, 1164, 1080, 186);
+
+        ctx.fillStyle = "#d8f0e0";
+        ctx.font = "600 26px Inter, -apple-system, sans-serif";
+        ctx.fillText("Check your Indian meal in 1 minute", 68, 1224);
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "800 56px Inter, -apple-system, sans-serif";
+        ctx.fillText("fibrescore.in", 68, 1288);
+
+        ctx.fillStyle = "#b9dec5";
+        ctx.font = "500 22px Inter, -apple-system, sans-serif";
+        ctx.fillText("Free • Veg, Egg & Non-Veg Calculator", 68, 1326);
+
+        // QR Code (points directly to https://fibrescore.in)
+        const qrImg = await loadImg(
+          "https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=https://fibrescore.in"
+        );
+        ctx.fillStyle = "#ffffff";
+        drawRoundRect(ctx, 882, 1188, 136, 136, 16);
+        ctx.fill();
+        if (qrImg) {
+          ctx.drawImage(qrImg, 892, 1198, 116, 116);
+        }
+
+        // Convert canvas to PNG file
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+        const file = new File([blob], `fibrescore-${stats.finalScore}.png`, { type: "image/png" });
+        const caption = `I scored ${stats.finalScore}/100 on FibreScore (${stats.gap}g short daily). Check your Indian meal in 1 minute: https://fibrescore.in`;
+
+        // Share natively on mobile (image + text + URL)
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({ files: [file], text: caption });
+        } else {
+          // Desktop / older browser fallback: download image + open WhatsApp text
+          const link = document.createElement("a");
+          link.href = URL.createObjectURL(blob);
+          link.download = `fibrescore-${stats.finalScore}.png`;
+          link.click();
+          window.open(`https://wa.me/?text=${encodeURIComponent(caption)}`, "_blank", "noopener");
+        }
+      } catch (err) {
+        // User cancelled share sheet or browser blocked — no error needed
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = `Share My ${stats.finalScore}/100 Score on WhatsApp`;
+        }
+      }
+    }
     function renderQuiz() {
       const content = document.getElementById("quiz-content");
       const bottomCta = document.getElementById("bottom-cta");
