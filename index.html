@@ -588,6 +588,7 @@
       justify-content: center;
       text-decoration: none;
     }
+    .btn-whatsapp:disabled { opacity: 0.7; cursor: wait; }
     .restart-link {
       display: block; text-align: center; margin-top: 16px; font-size: 13px;
       color: var(--muted); text-decoration: underline; cursor: pointer; background: none; border: none; width: 100%;
@@ -729,7 +730,7 @@
           <div class="info-card">
             <span class="info-emoji">3️⃣</span>
             <h3>Get your FibreScore</h3>
-            <p>See your 0–100 score, exact daily gram gap, and simple home-food swaps to feel lighter every day.</p>
+            <p>See your 0–100 score, exact daily gram gap, and shareable WhatsApp score card with simple home-food swaps.</p>
           </div>
         </div>
       </div>
@@ -775,7 +776,7 @@
   </div>
 
   <script>
-    // Optional: Paste your Google Apps Script Web App URL here to save leads automatically
+    // Paste your Google Apps Script Web App URL here to save leads automatically
     const LEAD_WEBHOOK_URL = "";
 
     const SITE_COPY = {
@@ -1112,7 +1113,8 @@
       state.leadSubmitted = true;
       renderQuiz();
     }
-function drawRoundRect(ctx, x, y, w, h, r) {
+
+    function drawRoundRect(ctx, x, y, w, h, r) {
       ctx.beginPath();
       ctx.moveTo(x + r, y);
       ctx.lineTo(x + w - r, y);
@@ -1312,7 +1314,7 @@ function drawRoundRect(ctx, x, y, w, h, r) {
           window.open(`https://wa.me/?text=${encodeURIComponent(caption)}`, "_blank", "noopener");
         }
       } catch (err) {
-        // User cancelled share sheet or browser blocked — no error needed
+        // User cancelled share sheet or browser blocked
       } finally {
         if (btn) {
           btn.disabled = false;
@@ -1320,6 +1322,7 @@ function drawRoundRect(ctx, x, y, w, h, r) {
         }
       }
     }
+
     function renderQuiz() {
       const content = document.getElementById("quiz-content");
       const bottomCta = document.getElementById("bottom-cta");
@@ -1626,10 +1629,6 @@ function drawRoundRect(ctx, x, y, w, h, r) {
             : stats.finalScore <= 70
             ? { label: "Below Target", color: "var(--amber)" }
             : { label: "Good Foundation", color: "var(--good)" };
-
-          const waShareUrl = `https://wa.me/?text=${encodeURIComponent(
-            `I just checked my FibreScore and got ${stats.finalScore}/100 (${stats.gap}g short every day). Check your Indian meal in 1 minute here: https://fibrescore.in`
-          )}`;
 
           content.innerHTML = `
             <div style="text-align:center;font-weight:800;font-size:13px;color:var(--primary);margin-bottom:14px;">YOUR FIBRESCORE RESULT</div>
