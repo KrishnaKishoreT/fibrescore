@@ -1,0 +1,954 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Check Fibre in Any Indian Food — FibreScore</title>
+  <meta name="description" content="Search fibre content in Indian foods using English, Hindi, Telugu, Tamil, Kannada or local names like bangaladumpa, aloo, jamakaya, amrood, and more." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f6f8f6;
+      --surface: #ffffff;
+      --primary: #156534;
+      --primary-hover: #0f4d27;
+      --primary-soft: #ecf7f0;
+      --warm: #fff8ea;
+      --warm-border: #f2dfb8;
+      --border: #e2e8e4;
+      --text: #112418;
+      --muted: #53665a;
+      --danger: #c5221f;
+      --danger-bg: #fce8e6;
+      --amber: #b06000;
+      --amber-bg: #fef7e0;
+      --good: #137333;
+      --good-bg: #e6f4ea;
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100dvh;
+    }
+
+    /* Sticky Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #edf1ee;
+    }
+    .topbar-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 16px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .back-home {
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+    .back-home:hover { color: var(--primary); }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--primary);
+      text-decoration: none;
+      letter-spacing: -0.03em;
+    }
+    .logo-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 99px;
+      background: #22a053;
+    }
+    .lang-group {
+      display: flex;
+      background: var(--bg);
+      padding: 3px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+    }
+    .lang-pill {
+      border: none;
+      background: transparent;
+      padding: 4px 9px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .lang-pill.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 24px 16px 60px;
+    }
+
+    .page-head {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .page-head h1 {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+    .page-head p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Search Bar */
+    .search-wrap {
+      position: relative;
+      margin-bottom: 8px;
+    }
+    .search-icon {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 18px;
+      pointer-events: none;
+    }
+    .search-input {
+      width: 100%;
+      padding: 15px 44px 15px 46px;
+      font-size: 16px;
+      font-family: inherit;
+      font-weight: 500;
+      color: var(--text);
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      outline: none;
+      box-shadow: 0 4px 14px rgba(17, 36, 24, 0.04);
+    }
+    .search-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(21, 101, 52, 0.12);
+    }
+    .clear-btn {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 28px;
+      height: 28px;
+      border-radius: 99px;
+      border: none;
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: none;
+    }
+    .match-hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 14px;
+      min-height: 18px;
+      padding-left: 4px;
+    }
+
+    /* Category Chips */
+    .chips {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 18px;
+      scrollbar-width: none;
+    }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      border-radius: 99px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    /* Food Card */
+    .results-list {
+      display: grid;
+      gap: 14px;
+    }
+    .food-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: 0 2px 10px rgba(17, 36, 24, 0.03);
+    }
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .food-title {
+      font-size: 17px;
+      font-weight: 800;
+      line-height: 1.25;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .food-aliases {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 99px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .badge-high { background: var(--good-bg); color: var(--good); }
+    .badge-mod { background: var(--amber-bg); color: var(--amber); }
+    .badge-low { background: var(--danger-bg); color: var(--danger); }
+
+    /* Stepper Row */
+    .qty-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      background: var(--primary);
+      border-radius: 99px;
+      padding: 3px;
+      gap: 12px;
+    }
+    .step-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 99px;
+      border: none;
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step-val {
+      color: #fff;
+      font-size: 14px;
+      font-weight: 800;
+      min-width: 18px;
+      text-align: center;
+    }
+
+    /* Metrics Grid */
+    .metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .metric-box {
+      background: var(--bg);
+      border-radius: 12px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+    .metric-box.live {
+      background: var(--primary-soft);
+      border: 1px solid #cce7d4;
+    }
+    .metric-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+    .metric-val {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .metric-box.live .metric-val { color: var(--primary); }
+
+    /* Tip */
+    .tip-box {
+      background: var(--warm);
+      border: 1px solid var(--warm-border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: #5c3b00;
+      line-height: 1.45;
+    }
+
+    /* Quiz Bridge Card */
+    .nudge-card {
+      background: var(--primary-soft);
+      border: 1.5px solid #b8dec5;
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+    .nudge-card h3 {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .nudge-card p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .btn-primary {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      text-decoration: none;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 20px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    /* Empty State */
+    .empty-card {
+      background: #fff;
+      border: 1px dashed #cbd5ce;
+      border-radius: var(--radius);
+      padding: 28px 20px;
+      text-align: center;
+    }
+    .empty-card h3 { font-size: 17px; font-weight: 800; margin-bottom: 6px; }
+    .empty-card p { font-size: 13.5px; color: var(--muted); margin-bottom: 16px; }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="back-home" id="t-back">← Home</a>
+      <a href="index.html" class="logo"><span class="logo-dot"></span>FibreScore</a>
+      <div class="lang-group">
+        <button class="lang-pill active" data-lang="en" onclick="setLang('en')">EN</button>
+        <button class="lang-pill" data-lang="te" onclick="setLang('te')">తె</button>
+        <button class="lang-pill" data-lang="hi" onclick="setLang('hi')">हि</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="page-head">
+      <h1 id="t-title">Check Fibre in Any Indian Food</h1>
+      <p id="t-sub">Search in English, Telugu, Hindi, Tamil, Kannada or local names</p>
+    </div>
+
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input id="search-input" class="search-input" type="text" placeholder="e.g. bangaladumpa, aloo, guava, toor dal, idli..." oninput="handleSearch()" />
+      <button id="clear-btn" class="clear-btn" onclick="clearSearch()" aria-label="Clear search">×</button>
+    </div>
+    <div id="match-hint" class="match-hint"></div>
+
+    <div class="chips" id="chips-row"></div>
+    <div class="results-list" id="results-list"></div>
+  </main>
+
+  <script>
+    const UI_COPY = {
+      en: {
+        back: "← Home",
+        title: "Check Fibre in Any Indian Food",
+        sub: "Search in English, Telugu, Hindi, Tamil, Kannada or local names",
+        placeholder: "e.g. bangaladumpa, aloo, guava, toor dal, idli...",
+        nudgeTitle: "Want to check your full day?",
+        nudgeSub: "See if your complete meals hit your 25–30g daily target.",
+        nudgeBtn: "Check My FibreScore →",
+        qtyLabel: "Quantity:"
+      },
+      te: {
+        back: "← హోమ్",
+        title: "ఏ భారతీయ ఆహారంలోనైనా ఫైబర్ చెక్ చేయండి",
+        sub: "ఇంగ్లీష్, తెలుగు, హిందీ లేదా మీ ప్రాంతీయ పేర్లతో సెర్చ్ చేయండి",
+        placeholder: "ఉదా: బంగాళదుంప, జామకాయ, కందిపప్పు, ఇడ్లీ...",
+        nudgeTitle: "మీ పూర్తి రోజు భోజనాన్ని చెక్ చేయాలా?",
+        nudgeSub: "మీ రోజువారీ ఆహారంలో 25–30g ఫైబర్ అందుతుందో లేదో చూడండి.",
+        nudgeBtn: "నా FibreScore చెక్ చేయండి →",
+        qtyLabel: "పరిమాణం:"
+      },
+      hi: {
+        back: "← होम",
+        title: "किसी भी भारतीय भोजन का फाइबर चेक करें",
+        sub: "अंग्रेजी, हिंदी, तेलुगु या अपने स्थानीय नाम से खोजें",
+        placeholder: "जैसे: आलू, अमरूद, अरहर दाल, इडली, पालक...",
+        nudgeTitle: "क्या अपने पूरे दिन का स्कोर देखना है?",
+        nudgeSub: "जानिए क्या आपका खाना रोज़ का 25–30g फाइबर पूरा करता है।",
+        nudgeBtn: "मेरा FibreScore देखें →",
+        qtyLabel: "मात्रा:"
+      }
+    };
+
+    const CATEGORIES = [
+      { id: "all", label: "All" },
+      { id: "fruits", label: "Fruits" },
+      { id: "veg", label: "Vegetables & Greens" },
+      { id: "staples", label: "Rice, Roti & Tiffin" },
+      { id: "dal", label: "Dal & Pulses" },
+      { id: "nuts", label: "Nuts & Seeds" },
+      { id: "nonveg", label: "Non-Veg & Eggs" },
+      { id: "snacks", label: "Snacks" }
+    ];
+
+    // Core starter database — easy to expand anytime by adding more objects
+    const FOODS = [
+      {
+        id: "potato",
+        name: "Potato (Boiled / Cooked)",
+        emoji: "🥔",
+        category: "veg",
+        unitLabel: "medium potato",
+        unitPlural: "medium potatoes",
+        servingNote: "~80–100g each",
+        per100gLabel: "Per 100g cooked",
+        fibrePer100g: 2.2,
+        fibrePerUnit: 1.8,
+        level: "mod",
+        levelText: "Low–Moderate",
+        aliases: ["potato", "aloo", "allu", "alu", "batata", "bangaladumpa", "bangala dumpa", "urlagadda", "vulagada", "alagadda", "urulaikizhangu", "urulai", "alugadde", "బంగాళదుంప", "आलू"],
+        tip: "Keeping the skin on adds extra fibre. Deep-fried chips or fries do not add meaningful fibre."
+      },
+      {
+        id: "guava",
+        name: "Guava",
+        emoji: "🍐",
+        category: "fruits",
+        unitLabel: "medium fruit",
+        unitPlural: "medium fruits",
+        servingNote: "~100g whole",
+        per100gLabel: "Per 100g",
+        fibrePer100g: 5.4,
+        fibrePerUnit: 5.4,
+        level: "high",
+        levelText: "High Fibre",
+        aliases: ["guava", "amrood", "amrud", "jamakaya", "jama pandu", "jamapandu", "koyya", "perakka", "seebe", "peru", "జామకాయ", "अमरूद"],
+        tip: "One of the best Indian fruits for daily fibre—especially when eaten with the skin and seeds."
+      },
+      {
+        id: "toor_dal",
+        name: "Toor Dal (Cooked)",
+        emoji: "🍲",
+        category: "dal",
+        unitLabel: "katori cooked",
+        unitPlural: "katoris cooked",
+        servingNote: "~150 ml home bowl",
+        per100gLabel: "Per 100g cooked",
+        fibrePer100g: 2.0,
+        fibrePerUnit: 3.0,
+        level: "mod",
+        levelText: "Moderate",
+        aliases: ["toor dal", "tuvar dal", "arhar dal", "kandi pappu", "kandipappu", "thuvaram paruppu", "togari bele", "pappu", "dal", "కందిపప్పు", "अरहर दाल", "तूर दाल"],
+        tip: "Raw toor dal is much higher (~15g/100g), but once boiled with water into home-style dal, 1 katori gives ~3g."
+      },
+      {
+        id: "palak",
+        name: "Spinach / Palak (Cooked)",
+        emoji: "🥬",
+        category: "veg",
+        unitLabel: "katori cooked",
+        unitPlural: "katoris cooked",
+        servingNote: "~150g cooked",
+        per100gLabel: "Per 100g cooked",
+        fibrePer100g: 2.4,
+        fibrePerUnit: 3.5,
+        level: "high",
+        levelText: "High",
+        aliases: ["spinach", "palak", "palakura", "paalakura", "keerai", "palak soppu", "పాలకూర", "पालक"],
+        tip: "Raw leaves shrink a lot while cooking—1 katori of cooked palak uses roughly a full small bunch."
+      },
+      {
+        id: "gongura",
+        name: "Gongura (Cooked)",
+        emoji: "🌿",
+        category: "veg",
+        unitLabel: "katori cooked",
+        unitPlural: "katoris cooked",
+        servingNote: "cooked curry/pappu",
+        per100gLabel: "Per 100g cooked",
+        fibrePer100g: 2.2,
+        fibrePerUnit: 2.8,
+        level: "mod",
+        levelText: "Moderate",
+        aliases: ["gongura", "sorrel leaves", "ambadi", "pitwaa", "pulicha keerai", "pundi palle", "గోంగూర"],
+        tip: "Pair gongura with dal (gongura pappu) to boost both fibre and protein together."
+      },
+      {
+        id: "okra",
+        name: "Okra / Lady's Finger (Cooked)",
+        emoji: "🥒",
+        category: "veg",
+        unitLabel: "katori cooked",
+        unitPlural: "katoris cooked",
+        servingNote: "sabzi / poriyal",
+        per100gLabel: "Per 100g cooked",
+        fibrePer100g: 2.5,
+        fibrePerUnit: 3.0,
+        level: "high",
+        levelText: "High",
+        aliases: ["okra", "bhindi", "ladyfinger", "lady finger", "bendakaya", "vendaikkai", "bendekayi", "bhendi", "బెండకాయ", "भिंडी"],
+        tip: "Contains soluble fibre that supports smooth digestion and steadier post-meal blood sugar."
+      },
+      {
+        id: "brinjal",
+        name: "Brinjal / Eggplant (Cooked)",
+        emoji: "🍆",
+        category: "veg",
+        unitLabel: "katori cooked",
+        unitPlural: "katoris cooked",
+        servingNote: "curry / bharta",
+        per100gLabel: "Per 100g cooked",
+        fibrePer100g: 2.5,
+        fibrePerUnit: 3.0,
+        level: "mod",
+        levelText: "Moderate",
+        aliases: ["brinjal", "eggplant", "baingan", "vankaya", "kathirikai", "badanekayi", "వంకాయ", "बैंगन"],
+        tip: "Most of the fibre sits in the skin—avoid peeling it if you can."
+      },
+      {
+        id: "idli",
+        name: "Idli (Steamed)",
+        emoji: "🍘",
+        category: "staples",
+        unitLabel: "piece",
+        unitPlural: "pieces",
+        servingNote: "standard medium idli",
+        per100gLabel: "Per 100g",
+        fibrePer100g: 1.0,
+        fibrePerUnit: 0.6,
+        level: "low",
+        levelText: "Low",
+        aliases: ["idli", "idly", "idlis", "rava idli", "ఇడ్లీ", "इडली"],
+        tip: "White rice idli is light and easy to digest—add a full katori of sambar to raise your breakfast fibre."
+      },
+      {
+        id: "dosa",
+        name: "Plain Dosa",
+        emoji: "🥞",
+        category: "staples",
+        unitLabel: "piece",
+        unitPlural: "pieces",
+        servingNote: "medium home dosa",
+        per100gLabel: "Per 100g",
+        fibrePer100g: 1.5,
+        fibrePerUnit: 1.2,
+        level: "low",
+        levelText: "Low",
+        aliases: ["dosa", "dosai", "masala dosa", "plain dosa", "దోస", "डोसा"],
+        tip: "Switching to pesarattu (moong dal dosa) or ragi dosa more than doubles the fibre per piece."
+      },
+      {
+        id: "pesarattu",
+        name: "Pesarattu / Moong Dal Dosa",
+        emoji: "🥙",
+        category: "staples",
+        unitLabel: "piece",
+        unitPlural: "pieces",
+        servingNote: "whole green moong",
+        per100gLabel: "Per 100g",
+        fibrePer100g: 3.5,
+        fibrePerUnit: 2.8,
+        level: "high",
+        levelText: "Good",
+        aliases: ["pesarattu", "moong dal dosa", "ragi dosa", "పెసరట్టు"],
+        tip: "Whole green moong batter keeps the outer seed coat, giving much better fibre than rice dosa."
+      },
+      {
+        id: "white_rice",
+        name: "White Rice (Cooked)",
+        emoji: "🍚",
+        category: "staples",
+        unitLabel: "katori cooked",
+        unitPlural: "katoris cooked",
+        servingNote: "~150g cooked bowl",
+        per100gLabel: "Per 100g cooked",
+        fibrePer100g: 0.4,
+        fibrePerUnit: 0.7,
+        level: "low",
+        levelText: "Low",
+        aliases: ["white rice", "rice", "chawal", "annam", "sadham", "anna", "bhat", "అన్నం", "चावल"],
+        tip: "Polished white rice has very little fibre. Eat a bowl of raw salad or dal 10 mins before eating rice."
+      },
+      {
+        id: "roti",
+        name: "Whole Wheat Roti / Phulka",
+        emoji: "🫓",
+        category: "staples",
+        unitLabel: "roti",
+        unitPlural: "rotis",
+        servingNote: "medium chakki atta",
+        per100gLabel: "Per 100g",
+        fibrePer100g: 5.0,
+        fibrePerUnit: 1.8,
+        level: "mod",
+        levelText: "Moderate",
+        aliases: ["roti", "chapati", "phulka", "wheat roti", "jowar roti", "రొట్టె", "రోటీ", "रोटी", "चपाती"],
+        tip: "Whole-grain chakki atta gives ~1.8g per roti—skipping fine maida makes a big difference."
+      },
+      {
+        id: "banana",
+        name: "Banana",
+        emoji: "🍌",
+        category: "fruits",
+        unitLabel: "medium banana",
+        unitPlural: "medium bananas",
+        servingNote: "~100g peeled",
+        per100gLabel: "Per 100g",
+        fibrePer100g: 2.6,
+        fibrePerUnit: 2.6,
+        level: "mod",
+        levelText: "Moderate",
+        aliases: ["banana", "kela", "aratipandu", "arati pandu", "vazhaipazham", "balehannu", "అరటిపండు", "केला"],
+        tip: "Slightly firm/less-ripe bananas contain more resistant starch, which acts like prebiotic fibre."
+      },
+      {
+        id: "apple",
+        name: "Apple (with skin)",
+        emoji: "🍎",
+        category: "fruits",
+        unitLabel: "medium apple",
+        unitPlural: "medium apples",
+        servingNote: "~160g whole",
+        per100gLabel: "Per 100g",
+        fibrePer100g: 2.4,
+        fibrePerUnit: 4.0,
+        level: "high",
+        levelText: "High",
+        aliases: ["apple", "seb", "apple pandu", "సేబ్", "सेब"],
+        tip: "Eat it with the peel—peeling removes roughly half the fibre."
+      },
+      {
+        id: "almonds",
+        name: "Almonds",
+        emoji: "🥜",
+        category: "nuts",
+        unitLabel: "handful (~10 pcs)",
+        unitPlural: "handfuls (~10 pcs each)",
+        servingNote: "~12g per handful",
+        per100gLabel: "Per 100g",
+        fibrePer100g: 12.5,
+        fibrePerUnit: 1.5,
+        level: "high",
+        levelText: "High",
+        aliases: ["almonds", "badam", "badami", "baadam", "బాదం", "बादाम"],
+        tip: "Great crunch snack between meals—10–12 soaked or dry-roasted almonds add ~1.5–1.8g fibre."
+      },
+      {
+        id: "flax",
+        name: "Flaxseeds / Chia Seeds",
+        emoji: "🌰",
+        category: "nuts",
+        unitLabel: "tbsp",
+        unitPlural: "tbsp",
+        servingNote: "~10g spoonful",
+        per100gLabel: "Per 100g",
+        fibrePer100g: 28.0,
+        fibrePerUnit: 2.8,
+        level: "high",
+        levelText: "Very High",
+        aliases: ["flax", "flaxseed", "alsi", "avise ginjalu", "chia", "chia seeds", "sabja", "అవిసె గింజలు", "अलसी"],
+        tip: "Roast and grind flaxseeds for better absorption, and drink plenty of water with chia/sabja."
+      },
+      {
+        id: "rajma",
+        name: "Rajma / Chole (Cooked)",
+        emoji: "🍛",
+        category: "dal",
+        unitLabel: "katori cooked",
+        unitPlural: "katoris cooked",
+        servingNote: "~150 ml home bowl",
+        per100gLabel: "Per 100g cooked",
+        fibrePer100g: 5.5,
+        fibrePerUnit: 6.5,
+        level: "high",
+        levelText: "Very High",
+        aliases: ["rajma", "chole", "chana", "chickpeas", "kidney beans", "chana masala", "శనగలు", "राजमा", "छोले"],
+        tip: "One of the highest-fibre everyday Indian curries—great paired with roti or rice."
+      },
+      {
+        id: "chicken",
+        name: "Chicken / Mutton / Fish",
+        emoji: "🍗",
+        category: "nonveg",
+        unitLabel: "serving",
+        unitPlural: "servings",
+        servingNote: "curry or fry",
+        per100gLabel: "Per 100g",
+        fibrePer100g: 0.0,
+        fibrePerUnit: 0.0,
+        level: "low",
+        levelText: "0g Fibre",
+        aliases: ["chicken", "mutton", "fish", "meat", "prawns", "biryani", "kodi", "mamsam", "chepa", "चिकन", "मटन", "చికెన్"],
+        tip: "Meat and fish give great protein, but contain 0g fibre. Always pair them with salad or sabzi."
+      },
+      {
+        id: "egg",
+        name: "Eggs (Boiled / Omelette)",
+        emoji: "🥚",
+        category: "nonveg",
+        unitLabel: "egg",
+        unitPlural: "eggs",
+        servingNote: "whole egg",
+        per100gLabel: "Per 100g",
+        fibrePer100g: 0.0,
+        fibrePerUnit: 0.0,
+        level: "low",
+        levelText: "0g Fibre",
+        aliases: ["egg", "eggs", "anda", "guddu", "muttai", "motte", "boiled egg", "omelette", "గుడ్డు", "अंडा"],
+        tip: "Eggs contain zero fibre—eat them with whole-wheat toast, veggies, or a fruit."
+      },
+      {
+        id: "makhana",
+        name: "Roasted Chana / Makhana",
+        emoji: "🍿",
+        category: "snacks",
+        unitLabel: "handful (~25g)",
+        unitPlural: "handfuls (~25g each)",
+        servingNote: "dry roasted snack",
+        per100gLabel: "Per 100g",
+        fibrePer100g: 10.0,
+        fibrePerUnit: 2.5,
+        level: "high",
+        levelText: "High",
+        aliases: ["makhana", "chana", "roasted chana", "putnala pappu", "bhuna chana", "fox nuts", "పుట్నాలు", "मखाना", "चना"],
+        tip: "Much better evening snack than biscuits or samosa—keeps you full longer."
+      },
+      {
+        id: "samosa",
+        name: "Samosa / Bakery Puff / Biscuits",
+        emoji: "🥟",
+        category: "snacks",
+        unitLabel: "piece / serving",
+        unitPlural: "pieces / servings",
+        servingNote: "1 samosa or 3 biscuits",
+        per100gLabel: "Per 100g",
+        fibrePer100g: 2.0,
+        fibrePerUnit: 0.8,
+        level: "low",
+        levelText: "Low",
+        aliases: ["samosa", "puff", "biscuit", "biscuits", "rusk", "chips", "mixture", "bonda", "vada", "సమోసా", "समोसा"],
+        tip: "Maida-based snacks are low in fibre and digest fast—try swapping with roasted chana or guava."
+      }
+    ];
+
+    let activeLang = "en";
+    let activeCategory = "all";
+    const quantities = {}; // id -> number
+
+    function normalize(str) {
+      return (str || "").toLowerCase().replace(/[^a-z0-9\u0900-\u097F\u0C00-\u0C7F]+/g, "");
+    }
+
+    function setLang(l) {
+      activeLang = l;
+      document.querySelectorAll(".lang-pill").forEach(b => b.classList.toggle("active", b.dataset.lang === l));
+      const c = UI_COPY[l];
+      document.getElementById("t-back").textContent = c.back;
+      document.getElementById("t-title").textContent = c.title;
+      document.getElementById("t-sub").textContent = c.sub;
+      document.getElementById("search-input").placeholder = c.placeholder;
+      renderResults();
+    }
+
+    function renderChips() {
+      const row = document.getElementById("chips-row");
+      row.innerHTML = CATEGORIES.map(cat => `
+        <button class="chip ${activeCategory === cat.id ? 'active' : ''}" onclick="setCategory('${cat.id}')">${cat.label}</button>
+      `).join("");
+    }
+
+    function setCategory(id) {
+      activeCategory = id;
+      renderChips();
+      renderResults();
+    }
+
+    function handleSearch() {
+      const val = document.getElementById("search-input").value;
+      document.getElementById("clear-btn").style.display = val ? "block" : "none";
+      renderResults();
+    }
+
+    function clearSearch() {
+      document.getElementById("search-input").value = "";
+      document.getElementById("clear-btn").style.display = "none";
+      renderResults();
+    }
+
+    function changeQty(id, delta) {
+      const next = Math.max(1, Math.min(10, (quantities[id] || 1) + delta));
+      quantities[id] = next;
+      renderResults();
+    }
+
+    function matchesQuery(food, qNorm, qRaw) {
+      if (!qNorm) return true;
+      const fields = [food.name, ...food.aliases];
+      return fields.some(f => {
+        const fn = normalize(f);
+        if (fn.includes(qNorm) || qNorm.includes(fn) && fn.length >= 3) return true;
+        // Handle common double-letter variations like allu <-> aloo
+        const looseF = fn.replace(/oo/g, "u").replace(/(.)\1+/g, "$1");
+        const looseQ = qNorm.replace(/oo/g, "u").replace(/(.)\1+/g, "$1");
+        return looseF.includes(looseQ) || (qRaw.length >= 4 && looseQ.includes(looseF) && looseF.length >= 4);
+      });
+    }
+
+    function renderResults() {
+      const raw = document.getElementById("search-input").value.trim();
+      const qNorm = normalize(raw);
+      const hint = document.getElementById("match-hint");
+      const listEl = document.getElementById("results-list");
+      const c = UI_COPY[activeLang];
+
+      const filtered = FOODS.filter(f => {
+        const catOk = activeCategory === "all" || f.category === activeCategory;
+        const searchOk = matchesQuery(f, qNorm, raw.toLowerCase());
+        return catOk && searchOk;
+      });
+
+      if (raw && filtered.length > 0) {
+        hint.textContent = `Found match: ${filtered[0].name}`;
+      } else if (raw && filtered.length === 0) {
+        hint.textContent = `No exact match found for "${raw}"`;
+      } else {
+        hint.textContent = `Showing ${filtered.length} common Indian foods`;
+      }
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="empty-card">
+            <h3>"${raw}" isn't in our starter list yet</h3>
+            <p>We add new regional foods every week. Tap below to request it, or try another spelling.</p>
+            <a class="btn-primary" href="https://wa.me/?text=${encodeURIComponent('Please add this food to FibreScore.in/foods: ' + raw)}" target="_blank" rel="noopener">
+              Request "${raw}"
+            </a>
+          </div>
+        `;
+        return;
+      }
+
+      let html = "";
+      filtered.forEach((f, idx) => {
+        const qty = quantities[f.id] || 1;
+        const total = (qty * f.fibrePerUnit).toFixed(1);
+        const unitText = qty === 1 ? f.unitLabel : f.unitPlural;
+        const badgeClass = f.level === "high" ? "badge-high" : (f.level === "mod" ? "badge-mod" : "badge-low");
+        const displayAliases = f.aliases.slice(0, 5).join(" • ");
+
+        html += `
+          <article class="food-card">
+            <div class="card-top">
+              <div class="food-title"><span>${f.emoji}</span><span>${f.name}</span></div>
+              <span class="badge ${badgeClass}">${f.levelText}</span>
+            </div>
+            <div class="food-aliases">Also known as: ${displayAliases}</div>
+
+            <div class="qty-row">
+              <span>${c.qtyLabel}</span>
+              <div class="stepper">
+                <button class="step-btn" onclick="changeQty('${f.id}', -1)">−</button>
+                <span class="step-val">${qty}</span>
+                <button class="step-btn" onclick="changeQty('${f.id}', 1)">+</button>
+              </div>
+              <span>${unitText} <span style="font-weight:400;">(${f.servingNote})</span></span>
+            </div>
+
+            <div class="metrics">
+              <div class="metric-box">
+                <div class="metric-label">${f.per100gLabel}</div>
+                <div class="metric-val">~${f.fibrePer100g.toFixed(1)}g</div>
+              </div>
+              <div class="metric-box live">
+                <div class="metric-label">${qty} ${unitText}</div>
+                <div class="metric-val">~${total}g</div>
+              </div>
+            </div>
+
+            <div class="tip-box">💡 <strong>Tip:</strong> ${f.tip}</div>
+          </article>
+        `;
+
+        // Insert quiz bridge nudge right after the first result
+        if (idx === 0) {
+          html += `
+            <div class="nudge-card">
+              <h3>${c.nudgeTitle}</h3>
+              <p>${c.nudgeSub}</p>
+              <a href="index.html" class="btn-primary">${c.nudgeBtn}</a>
+            </div>
+          `;
+        }
+      });
+
+      listEl.innerHTML = html;
+    }
+
+    renderChips();
+    renderResults();
+  </script>
+</body>
+</html>
