@@ -48,6 +48,24 @@
     .metric-val{font-size:22px;font-weight:800;}
     .metric-box.live .metric-val{color:var(--primary);}
     .tip-box{background:var(--warm);border:1px solid var(--warm-border);border-radius:12px;padding:12px 14px;font-size:13px;color:#5c3b00;}
+
+    /* Shareable Insight Tiles */
+    .tiles-head{font-size:15px;font-weight:800;margin:20px 0 10px;display:flex;align-items:center;justify-content:space-between;}
+    .tiles-hint{font-size:12px;font-weight:500;color:var(--muted);}
+    .tiles-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;}
+    .tile{border-radius:16px;padding:15px;border:1px solid transparent;display:flex;flex-direction:column;gap:5px;}
+    .tile-tag{font-size:10.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;opacity:.75;}
+    .tile-title{font-size:14.5px;font-weight:800;line-height:1.25;}
+    .tile-body{font-size:12.5px;line-height:1.45;opacity:.92;}
+    .t-fact{background:#fff8ea;border-color:#f2dfb8;color:#4a2f00;}
+    .t-goal{background:#ecf7f0;border-color:#c6e6d0;color:#0f3d21;}
+    .t-pair{background:#eef4ff;border-color:#cadbfe;color:#15366b;}
+    .t-swap{background:#f7f1ff;border-color:#e0cffc;color:#3d1f66;}
+
+    .share-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px;}
+    .btn-wa{display:inline-flex;align-items:center;gap:8px;background:#1e8e3e;color:#fff;text-decoration:none;border-radius:12px;padding:11px 18px;font-size:13.5px;font-weight:700;}
+    .btn-wa:hover{background:#15702f;}
+
     .nudge{background:var(--primary-soft);border:1.5px solid #b8dec5;border-radius:var(--radius);padding:20px;margin-bottom:16px;}
     .nudge h2{font-size:17px;font-weight:800;margin-bottom:4px;}
     .nudge p{font-size:13.5px;color:var(--muted);margin-bottom:12px;}
@@ -56,6 +74,11 @@
     .rel-grid{display:flex;flex-wrap:wrap;gap:8px;}
     .rel-chip{text-decoration:none;font-size:12.5px;font-weight:600;color:var(--text);background:#fff;border:1px solid var(--border);border-radius:99px;padding:7px 12px;}
     .rel-chip:hover{border-color:var(--primary);color:var(--primary);}
+
+    @media (max-width:520px){
+      .tiles-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;gap:10px;}
+      .tile{min-width:80%;scroll-snap-align:start;}
+    }
   </style>
 </head>
 <body>
@@ -98,6 +121,37 @@
 
       <div class="tip-box">💡 <strong>Tip:</strong> Popcorn is a whole grain—plain or lightly salted gives ~3.2g fibre with minimal calories.</div>
     </article>
+
+    <div class="tiles-head">
+      <span>Quick Insights</span>
+      <span class="tiles-hint">Swipe cards on mobile →</span>
+    </div>
+    <section class="tiles-grid">
+      <div class="tile t-fact">
+        <div class="tile-tag">Wait, really?</div>
+        <div class="tile-title">Actually a whole grain</div>
+        <div class="tile-body">Plain air-popped popcorn keeps the entire corn kernel intact, packing more fibre per 100g than many supermarket 'multigrain' snacks.</div>
+      </div>
+      <div class="tile t-goal">
+        <div class="tile-tag">Daily Fibre Share</div>
+        <div class="tile-title">~11% of daily goal</div>
+        <div class="tile-body">1 bowl (~25g) (~3.2g) covers roughly 11% of a typical 25–30g daily fibre target.</div>
+      </div>
+      <div class="tile t-pair">
+        <div class="tile-tag">How to Balance</div>
+        <div class="tile-title">Keep the momentum</div>
+        <div class="tile-body">Already a solid fibre pick—drink plenty of water across the day so fibre moves smoothly through your gut.</div>
+      </div>
+      <div class="tile t-swap">
+        <div class="tile-tag">Smart Swap</div>
+        <div class="tile-title">Higher-fibre swap</div>
+        <div class="tile-body">1 bowl (~25g) of Popcorn (Plain / Air-Popped) (~3.2g) vs. 1 bowl of Chana Chaat / Boiled Peanut Chaat (~6.6g).</div>
+      </div>
+    </section>
+
+    <div class="share-row">
+      <a class="btn-wa" href="https://wa.me/?text=%F0%9F%8D%BF%20Popcorn%20(Plain%20%2F%20Air-Popped)%20has%20~3.2g%20fibre%20per%20bowl%20(~25g)%20(High).%20Actually%20a%20whole%20grain%3A%20Plain%20air-popped%20popcorn%20keeps%20the%20entire%20corn%20kernel%20intact%2C%20packing%20more%20fibre%20per%20100g%20than%20many%20supermarket%20'multigrain'%20snacks.%0A%0ACheck%20yours%20on%20FibreScore%3A%20https%3A%2F%2Ffibrescore.in%2Ffoods%2Fpopcorn" target="_blank" rel="noopener">📤 Share on WhatsApp</a>
+    </div>
 
     <section class="nudge">
       <h2>Want to check your full day?</h2>
