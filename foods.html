@@ -4530,6 +4530,17 @@
       const hint = document.getElementById("match-hint");
       const listEl = document.getElementById("results-list");
       const c = UI_COPY[activeLang];
+      if (!raw && activeCategory === "all") {
+        hint.textContent = `Search 250+ Indian foods`;
+        listEl.innerHTML = `
+          <div style="text-align:center; padding:36px 20px; background:#fff; border:1px dashed #cbd8ce; border-radius:16px; color:#53665a;">
+            <div style="font-size:28px; margin-bottom:8px;">🔍</div>
+            <div style="font-size:16px; font-weight:700; color:#112418; margin-bottom:4px;">Start typing to check fibre in 250+ Indian foods</div>
+            <div style="font-size:13.5px;">Try <strong>potato</strong>, <strong>guava</strong>, <strong>idli</strong>, <strong>bangaladumpa</strong>, or pick a category above.</div>
+          </div>
+        `;
+        return;
+      }
 
       const filtered = FOODS.filter(f => {
         const catOk = activeCategory === "all" || f.category === activeCategory;
