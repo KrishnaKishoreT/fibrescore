@@ -1681,9 +1681,9 @@ function drawRoundRect(ctx, x, y, w, h, r) {
               `}
             </div>
 
-            <a class="btn-whatsapp" href="${waShareUrl}" target="_blank" rel="noopener">
+            <button id="wa-share-btn" type="button" class="btn-whatsapp" onclick="shareScoreCard(${JSON.stringify(stats).replace(/"/g, '&quot;')})">
               Share My ${stats.finalScore}/100 Score on WhatsApp
-            </a>
+            </button>
             <button class="restart-link" onclick="exitQuiz()">Back to FibreScore Home</button>
           `;
           break;
