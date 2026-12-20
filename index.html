@@ -1262,14 +1262,15 @@ function toggleSide(itemId, sideId) {
       renderQuiz();
     }
 
-    function goNext() {
-      const s = state.screen;
-      if (s === "bfastItems") setScreen("midMorning");
-      else if (s === "midMorning") setScreen("energy1130");
-      else if (s === "lunchBase") setScreen("lunchSides");
-      else if (s === "lunchSides") setScreen("postLunch");
-      else if (s === "calibration") startCalculation();
-    }
+  function goNext() {
+  const s = state.screen;
+  if (s === "bfastItems") setScreen("midMorning");
+  else if (s === "midMorning") setScreen("energy1130");
+  else if (s === "lunchBase") setScreen("lunchSides");
+  else if (s === "lunchSides") setScreen("postLunch");
+  else if (s === "dinnerStyle") setScreen("preMealTiming");
+  else if (s === "calibration") startCalculation();
+}
 
     function startCalculation() {
       state.age = parseInt(document.getElementById("inp-age").value || "30", 10);
@@ -1793,26 +1794,40 @@ function toggleSide(itemId, sideId) {
           `;
           break;
 
-        case "dinnerStyle":
-          const dinners = [
-            ["light","🫓","Light (2 Rotis / Dosa + Sabzi)", ["veg","egg","nonveg"]],
-            ["rice","🍚","Rice-based dinner", ["veg","egg","nonveg"]],
-            ["nv_dinner","🍗","Non-Veg Dinner (Chicken/Fish + Roti/Rice)", ["nonveg"]],
-            ["soup","🥗","Soup / Salad / Oats", ["veg","egg","nonveg"]],
-            ["heavy","🛵","Heavy / Late dinner or outside food", ["veg","egg","nonveg"]]
-          ].filter(d => d[3].includes(state.diet || "veg"));
-          content.innerHTML = `
-            <h1>What does dinner usually look like?</h1>
-            <p class="subtitle">Your last meal of the day.</p>
-            <div class="card-list">
-              ${dinners.map(([id,em,t]) => `
-                <button class="option-card" onclick="pickSingle('dinnerStyle','${id}','preMealTiming')">
-                  <div class="card-emoji">${em}</div><div class="card-body"><div class="card-title">${t}</div></div><div class="check-circle">→</div>
-                </button>
-              `).join("")}
+      case "dinnerStyle":
+      state.dinnerItems = state.dinnerItems || {};
+      const userDiet = state.diet || "veg";
+      const dinItems = DINNER_FOODS.filter(d => d.diet.includes(userDiet));
+      content.innerHTML = `
+        <h1>What does dinner usually look like?</h1>
+        <p class="subtitle">Pick a quick shortcut, or log exact items below.</p>
+        <div class="card-list">
+          <button class="option-card" onclick="pickSingle('dinnerStyle','same_as_lunch','preMealTiming')">
+            <div class="card-emoji">🔁</div>
+            <div class="card-body">
+              <div class="card-title">Same as lunch (or lighter)</div>
+              <div class="card-desc">Auto-uses your lunch base & sides</div>
             </div>
-          `;
-          break;
+            <div class="check-circle">→</div>
+          </button>
+
+          <button class="option-card" onclick="pickSingle('dinnerStyle','heavy','preMealTiming')">
+            <div class="card-emoji">🛵</div>
+            <div class="card-body">
+              <div class="card-title">Heavy / Late dinner or outside food</div>
+              <div class="card-desc">Biryani, parotta, fast food, late takeout</div>
+            </div>
+            <div class="check-circle">→</div>
+          </button>
+
+          <div style="margin: 14px 0 6px; font-size: 13px; font-weight: 700; color: #53665a;">
+            Or tap what you eat for dinner:
+          </div>
+          ${dinItems.map(item => renderStepperCard(item, "dinnerItems")).join("")}
+        </div>
+      `;
+      if (bottomCta) bottomCta.style.display = "block";
+      break;
 
         case "preMealTiming":
           content.innerHTML = `
