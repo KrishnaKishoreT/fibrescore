@@ -1877,6 +1877,17 @@ section:has(.food-grid) {
           break;
       }
     }
+    // Highlight tapped option card in green, then advance after 280ms
+function pickOption(el, stateKey, value, nextScreen) {
+  if (el && el.parentElement) {
+    el.parentElement.querySelectorAll('.option-card').forEach(c => c.classList.remove('selected'));
+    el.classList.add('selected');
+  }
+  state[stateKey] = value;
+  setTimeout(() => {
+    setScreen(nextScreen);
+  }, 280);
+}
   </script>
 </body>
 </html>
