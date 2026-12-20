@@ -1086,13 +1086,18 @@ section:has(.food-grid) {
     // Food Catalog
     const BFAST_FOODS = {
       south: [
-        { id: "idli", name: "Idli", unit: "pc", emoji: "🍘", fiber: 0.6, def: 2, max: 8, diet: ["veg","egg","nonveg"] },
-        { id: "dosa", name: "Plain / Masala Dosa", unit: "pc", emoji: "🥞", fiber: 1.2, def: 2, max: 5, diet: ["veg","egg","nonveg"] },
-        { id: "pesarattu", name: "Pesarattu / Ragi Dosa", unit: "pc", emoji: "🥙", fiber: 2.8, def: 2, max: 5, diet: ["veg","egg","nonveg"] },
-        { id: "upma", name: "Upma / Pongal", unit: "katori", emoji: "🥣", fiber: 1.8, def: 1, max: 3, diet: ["veg","egg","nonveg"] },
-        { id: "vada", name: "Vada / Bonda / Poori", unit: "pc", emoji: "🍩", fiber: 0.5, def: 2, max: 6, diet: ["veg","egg","nonveg"] },
-        { id: "sambar", name: "Sambar / Dal Chutney", unit: "katori", emoji: "🍲", fiber: 2.0, def: 1, max: 3, diet: ["veg","egg","nonveg"] },
-        { id: "egg_dosa", name: "Egg Dosa / Boiled Eggs", unit: "pc", emoji: "🥚", fiber: 0.5, def: 2, max: 6, diet: ["egg","nonveg"], animal: true }
+       { id: "idli", name: "Idli", emoji: "🍘", unit: "pc", def: 2, max: 8, fibre: 0.6,
+  sides: [{ id: "sambar", label: "Sambar", fibre: 1.8 }, { id: "chutney", label: "Chutney", fibre: 0.8 }] },
+{ id: "dosa", name: "Plain / Masala Dosa", emoji: "🥞", unit: "pc", def: 1, max: 5, fibre: 1.2,
+  sides: [{ id: "sambar", label: "Sambar", fibre: 1.8 }, { id: "chutney", label: "Chutney", fibre: 0.8 }] },
+{ id: "pesarattu", name: "Pesarattu / Ragi Dosa", emoji: "🌮", unit: "pc", def: 1, max: 5, fibre: 2.5,
+  sides: [{ id: "chutney", label: "Chutney", fibre: 0.8 }, { id: "ginger", label: "Ginger / Allam", fibre: 0.4 }] },
+{ id: "upma", name: "Upma / Pongal", emoji: "🥣", unit: "katori", def: 1, max: 4, fibre: 1.5,
+  sides: [{ id: "chutney", label: "Chutney", fibre: 0.8 }, { id: "sambar", label: "Sambar", fibre: 1.8 }] },
+{ id: "vada", name: "Vada / Bonda", emoji: "🍩", unit: "pc", def: 1, max: 6, fibre: 1.0,
+  sides: [{ id: "sambar", label: "Sambar", fibre: 1.8 }, { id: "chutney", label: "Chutney", fibre: 0.8 }] },
+{ id: "poori_chapati", name: "Poori / Chapati", emoji: "🫓", unit: "pc", def: 2, max: 6, fibre: 1.6,
+  sides: [{ id: "veg_curry", label: "Veg Curry / Sabzi", fibre: 2.2 }, { id: "chana_dal", label: "Chana / Dal", fibre: 3.0 }] },
       ],
       north: [
         { id: "roti_bf", name: "Plain Roti / Phulka", unit: "pc", emoji: "🫓", fiber: 1.8, def: 2, max: 6, diet: ["veg","egg","nonveg"] },
@@ -1162,27 +1167,49 @@ section:has(.food-grid) {
       renderQuiz();
     }
 
-    function renderStepperCard(item, storeKey) {
-      const qty = state[storeKey][item.id] || 0;
-      const selected = qty > 0;
-      return `
-        <div class="option-card ${selected ? 'selected' : ''}" onclick="toggleStepperItem('${storeKey}', '${item.id}', ${item.def})">
-          <div class="card-emoji">${item.emoji}</div>
-          <div class="card-body">
-            <div class="card-title">${item.name}</div>
-            <div class="card-desc">(${item.unit})</div>
-            ${selected ? `
-              <div class="stepper-wrap" onclick="event.stopPropagation()">
-                <button class="step-btn" onclick="changeQty('${storeKey}','${item.id}',-1,${item.max})">−</button>
-                <span class="step-val">${qty}</span>
-                <button class="step-btn" onclick="changeQty('${storeKey}','${item.id}',1,${item.max})">+</button>
-              </div>
-            ` : ''}
+  function renderStepperCard(item, storeKey) {
+  const qty = state[storeKey][item.id] || 0;
+  const selected = qty > 0;
+  state.sides = state.sides || {};
+  const chosenSides = state.sides[item.id] || [];
+
+  return `
+    <div class="option-card ${selected ? 'selected' : ''}" onclick="toggleStepperItem('${storeKey}', '${item.id}', ${item.def})">
+      <div class="card-emoji">${item.emoji}</div>
+      <div class="card-body">
+        <div class="card-title">${item.name}</div>
+        <div class="card-desc">(${item.unit})</div>
+        ${selected ? `
+          <div class="stepper-wrap" onclick="event.stopPropagation()">
+            <button class="step-btn" onclick="changeQty('${storeKey}','${item.id}',-1,${item.max})">-</button>
+            <span class="step-val">${qty}</span>
+            <button class="step-btn" onclick="changeQty('${storeKey}','${item.id}',1,${item.max})">+</button>
           </div>
-          <div class="check-circle">${selected ? '✓' : '+'}</div>
-        </div>
-      `;
-    }
+          ${item.sides && item.sides.length ? `
+            <div class="side-chips" onclick="event.stopPropagation()">
+              <span class="side-label">With:</span>
+              ${item.sides.map(s => {
+                const isActive = chosenSides.includes(s.id);
+                return `<button type="button" class="side-chip ${isActive ? 'active' : ''}" onclick="toggleSide('${item.id}', '${s.id}')">${isActive ? '✓ ' : '+ '}${s.label}</button>`;
+              }).join('')}
+            </div>
+          ` : ''}
+        ` : ''}
+      </div>
+      <div class="check-circle">${selected ? '✓' : '+'}</div>
+    </div>
+  `;
+}
+
+function toggleSide(itemId, sideId) {
+  state.sides = state.sides || {};
+  const arr = state.sides[itemId] || [];
+  const idx = arr.indexOf(sideId);
+  if (idx > -1) arr.splice(idx, 1);
+  else arr.push(sideId);
+  state.sides[itemId] = arr;
+  renderQuiz();
+}
 
     function toggleStepperItem(storeKey, id, defQty) {
       if (state[storeKey][id]) delete state[storeKey][id];
