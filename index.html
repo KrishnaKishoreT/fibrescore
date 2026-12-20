@@ -1360,8 +1360,10 @@ bfastRes.fibre += bfastSideFibre;
       };
      let din = dinMap[state.dinnerStyle] || { g: 0, pen: 0 };
 
+const lunchfibre = (lunchBaseRes.fibre || 0) + (lunchSideRes.fibre || 0);
+
 if (state.dinnerStyle === "same_as_lunch") {
-  // Reuse the exact lunchfibre shown on the results screen (~90% portion)
+  // Reuse ~90% of lunch fibre for dinner
   din = { g: Math.round(lunchfibre * 0.9 * 10) / 10, pen: 0 };
 } else if (state.dinnerItems && Object.keys(state.dinnerItems).length > 0) {
   // Custom dinner steppers + their inline side chips
@@ -1370,6 +1372,11 @@ if (state.dinnerStyle === "same_as_lunch") {
   din = { g: (dinRes.fibre || 0) + dinSideFibre, pen: 0, animal: dinRes.animalCount || 0 };
 }
 
+const totalfibre = Math.round((bfastRes.fibre + lunchfibre + midfibre + eve.g + din.g) * 10) / 10;
+const gap = Math.max(0, Math.round((target - totalfibre) * 10) / 10);
+const animalCount = (bfastRes.animalCount || 0) + (lunchBaseRes.animalCount || 0) + (lunchSideRes.animalCount || 0) + (eve.animal || 0) + (din.animal || 0);
+const rawScore = Math.round((totalfibre / target) * 100) + (eve.pen || 0) + (din.pen || 0);
+const finalScore = Math.max(0, Math.min(100, rawScore));
       return {
         target, totalfibre, gap, finalScore,
         bfastfibre: Number(bfastRes.fibre.toFixed(1)),
