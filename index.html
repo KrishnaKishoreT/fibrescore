@@ -1167,11 +1167,24 @@ section:has(.food-grid) {
       renderQuiz();
     }
 
-    function pickSingle(key, val, nextScreen) {
-      state[key] = val;
-      if (nextScreen) setScreen(nextScreen);
-      else renderQuiz();
-    }
+   function pickSingle(key, val, nextScreen) {
+  state[key] = val;
+
+  // Highlight the clicked card in green with a checkmark
+  const ev = window.event;
+  const card = ev && ev.currentTarget ? ev.currentTarget : (ev && ev.target ? ev.target.closest('.option-card') : null);
+  if (card && card.parentElement) {
+    card.parentElement.querySelectorAll('.option-card').forEach(c => c.classList.remove('selected'));
+    card.classList.add('selected');
+    const circle = card.querySelector('.check-circle');
+    if (circle) circle.textContent = '✓';
+  }
+
+  // Pause 280ms so the user sees the green selection before advancing
+  setTimeout(() => {
+    setScreen(nextScreen);
+  }, 280);
+}
 
     function toggleMulti(key, val) {
       const arr = state[key];
