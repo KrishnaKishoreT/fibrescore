@@ -4681,14 +4681,30 @@ body {
     listEl.addEventListener("touchmove", hideKeyboard, { passive: true });
   }
 
-  // 3. Scrolling the page dismisses the keyboard
-  let lastY = window.scrollY;
-  window.addEventListener("scroll", function () {
-    if (Math.abs(window.scrollY - lastY) > 10) {
-      hideKeyboard();
+ // Safe mobile keyboard handling (no accidental blur on focus)
+(function () {
+  const input = document.getElementById("search-input");
+  const listEl = document.getElementById("results-list");
+  if (!input) return;
+
+  // 1. Hide keyboard when pressing Search / Enter on iOS or Android
+  input.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" || e.keyCode === 13) {
+      e.preventDefault();
+      input.blur();
+      if (listEl) listEl.scrollIntoView({ behavior: "smooth", block: "start" });
     }
-    lastY = window.scrollY;
-  }, { passive: true });
+  });
+
+  // 2. Hide keyboard only when the user taps/swipes on the results area
+  if (listEl) {
+    listEl.addEventListener("touchstart", function () {
+      if (document.activeElement === input) {
+        input.blur();
+      }
+    }, { passive: true });
+  }
+})();
 })();
   </script>
 </body>
