@@ -996,7 +996,7 @@ section:has(.food-grid) {
 
   <script>
     // Paste your Google Apps Script Web App URL here to save leads automatically
-    const LEAD_WEBHOOK_URL = "";
+    const LEAD_WEBHOOK_URL = "https://script.google.com/macros/s/YOUR_COPIED_ID/exec";
 
     const SITE_COPY = {
       en: {
@@ -1394,11 +1394,32 @@ const finalScore = Math.max(0, Math.min(100, rawScore));
       const phone = document.getElementById("lead-phone").value.trim();
       if (!name || phone.length < 10) return;
 
-      const payload = {
-        name, phone, lang: state.lang,
-        score: stats.finalScore, gap_g: stats.gap, diet: state.diet,
-        gender: state.gender, age: state.age, height: state.height, weight: state.weight
-      };
+     const payload = {
+  timestamp: new Date().toISOString(),
+  name,
+  phone,
+  lang: state.lang,
+  score: stats.finalScore,
+  total_g: stats.totalfibre,
+  target_g: stats.target,
+  gap_g: stats.gap,
+  diet: state.diet,
+  gender: state.gender,
+  age: state.age,
+  height_cm: state.height,
+  weight_kg: state.weight,
+  bfast_style: state.bfastStyle,
+  bfast_items: JSON.stringify(state.bfastItems || {}),
+  bfast_sides: JSON.stringify(state.sides || {}),
+  lunch_base: JSON.stringify(state.lunchBase || {}),
+  lunch_sides: JSON.stringify(state.lunchSides || {}),
+  mid_morning: (state.midMorning || []).join(", "),
+  evening_snack: state.eveningSnack,
+  dinner_style: state.dinnerStyle,
+  dinner_items: JSON.stringify(state.dinnerItems || {}),
+  digestion: state.digestion || "",
+  raw_json: JSON.stringify(state)
+};
 
       if (LEAD_WEBHOOK_URL) {
         try {
