@@ -1869,8 +1869,8 @@ function toggleSide(itemId, sideId) {
           bottomCta.style.display = "block";
           nextBtn.textContent = "Calculate My FibreScore →";
           content.innerHTML = `
-            <h1>Almost done! Calibrate your target</h1>
-            <p class="subtitle">Add these quick details so we can calculate your personal daily fibre target.</p>
+           <h1>One last step!</h1>
+<p class="subtitle">Share these quick basics so we can calculate your exact FibreScore.</p>
             <div class="form-grid">
               <div class="field">
                 <label>Gender</label>
@@ -1884,10 +1884,30 @@ function toggleSide(itemId, sideId) {
                 <input id="inp-age" type="number" min="15" max="90" placeholder="e.g. 32" value="${state.age}" />
               </div>
               <div class="row-2">
-                <div class="field">
-                  <label>Height (cm)</label>
-                  <input id="inp-height" type="number" min="120" max="220" placeholder="e.g. 175" value="${state.height}" />
-                </div>
+              <div class="field">
+              <label>Height (ft)</label>
+              <select id="inp-height" onchange="state.height=parseInt(this.value,10)" style="width:100%;padding:12px;border-radius:12px;border:1px solid #d7e2da;font-size:16px;background:#fff;">
+                <option value="147" ${state.height==147?'selected':''}>4'10" (147 cm)</option>
+                <option value="150" ${state.height==150?'selected':''}>4'11" (150 cm)</option>
+                <option value="152" ${state.height==152?'selected':''}>5'0" (152 cm)</option>
+                <option value="155" ${state.height==155?'selected':''}>5'1" (155 cm)</option>
+                <option value="157" ${state.height==157?'selected':''}>5'2" (157 cm)</option>
+                <option value="160" ${state.height==160?'selected':''}>5'3" (160 cm)</option>
+                <option value="163" ${state.height==163?'selected':''}>5'4" (163 cm)</option>
+                <option value="165" ${state.height==165?'selected':''}>5'5" (165 cm)</option>
+                <option value="168" ${state.height==168?'selected':''}>5'6" (168 cm)</option>
+                <option value="170" ${state.height==170?'selected':''}>5'7" (170 cm)</option>
+                <option value="173" ${state.height==173?'selected':''}>5'8" (173 cm)</option>
+                <option value="175" ${(!state.height||state.height==175)?'selected':''}>5'9" (175 cm)</option>
+                <option value="178" ${state.height==178?'selected':''}>5'10" (178 cm)</option>
+                <option value="180" ${state.height==180?'selected':''}>5'11" (180 cm)</option>
+                <option value="183" ${state.height==183?'selected':''}>6'0" (183 cm)</option>
+                <option value="185" ${state.height==185?'selected':''}>6'1" (185 cm)</option>
+                <option value="188" ${state.height==188?'selected':''}>6'2" (188 cm)</option>
+                <option value="191" ${state.height==191?'selected':''}>6'3" (191 cm)</option>
+                <option value="193" ${state.height==193?'selected':''}>6'4" (193 cm)</option>
+              </select>
+            </div>
                 <div class="field">
                   <label>Weight (kg)</label>
                   <input id="inp-weight" type="number" min="35" max="180" placeholder="e.g. 74" value="${state.weight}" />
