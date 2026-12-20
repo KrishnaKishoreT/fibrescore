@@ -1421,19 +1421,119 @@ const finalScore = Math.max(0, Math.min(100, rawScore));
   raw_json: JSON.stringify(state)
 };
 
-      if (LEAD_WEBHOOK_URL) {
-        try {
-          await fetch(LEAD_WEBHOOK_URL, {
-            method: "POST", mode: "no-cors",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload)
-          });
-        } catch (err) {}
+     const btn = e.target.querySelector('button[type="submit"]') || e.target.querySelector('button');
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = "Generating your 7-day plan...";
+  }
+
+  if (LEAD_WEBHOOK_URL) {
+    try {
+      const res = await fetch(LEAD_WEBHOOK_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (data && data.plan) {
+        state.planText = data.plan;
       }
-      state.leadSubmitted = true;
-      renderQuiz();
+    } catch (err) {
+      console.error("Lead submit error:", err);
+    }
+  }
+
+  state.leadName = name;
+  state.leadSubmitted = true;
+  renderQuiz();
+}
+  async function sharePlanOnWhatsApp(stats) {
+  const name = state.leadName || "Friend";
+  const planText = state.planText || `Your 7-Day FibreScore Reset (${stats.finalScore}/100)\nTarget: ${stats.target}g/day | Current: ~${stats.totalfibre}g | Gap: ${stats.gap}g`;
+
+  const canvas = document.createElement("canvas");
+  canvas.width = 1080;
+  canvas.height = 1350;
+  const ctx = canvas.getContext("2d");
+
+  ctx.fillStyle = "#f0fdf4";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  ctx.fillStyle = "#15803d";
+  ctx.fillRect(0, 0, canvas.width, 200);
+  ctx.fillStyle = "#ffffff";
+  ctx.font = "bold 52px system-ui, -apple-system, sans-serif";
+  ctx.fillText("Your 7-Day FibreScore Plan", 64, 96);
+  ctx.font = "30px system-ui, -apple-system, sans-serif";
+  ctx.fillStyle = "#dcfce7";
+  ctx.fillText(`For ${name} • ${state.diet || ""} • Score: ${stats.finalScore}/100`, 64, 152);
+
+  ctx.fillStyle = "#ffffff";
+  if (typeof drawRoundRect === "function") {
+    drawRoundRect(ctx, 48, 240, canvas.width - 96, 980, 28);
+    ctx.fill();
+  } else {
+    ctx.fillRect(48, 240, canvas.width - 96, 980);
+  }
+
+  ctx.fillStyle = "#1f2937";
+  ctx.font = "28px system-ui, -apple-system, sans-serif";
+  const maxWidth = canvas.width - 176;
+  const lineHeight = 42;
+  let y = 310;
+
+  const cleanLines = planText.replace(/\*\*/g, "").split("\n");
+  for (const rawLine of cleanLines) {
+    if (!rawLine.trim()) {
+      y += 18;
+      continue;
+    }
+    const words = rawLine.split(" ");
+    let line = "";
+    for (const word of words) {
+      const testLine = line + word + " ";
+      if (ctx.measureText(testLine).width > maxWidth && line) {
+        ctx.fillText(line.trim(), 88, y);
+        line = word + " ";
+        y += lineHeight;
+        if (y > 1160) break;
+      } else {
+        line = testLine;
+      }
+    }
+    if (y <= 1160) {
+      ctx.fillText(line.trim(), 88, y);
+      y += lineHeight;
+    }
+  }
+
+  ctx.fillStyle = "#6b7280";
+  ctx.font = "26px system-ui, -apple-system, sans-serif";
+  ctx.fillText("Generated at fibrescore.in • Built for Indian home kitchens", 64, 1290);
+
+  canvas.toBlob(async (blob) => {
+    const fileName = `${name.replace(/[^a-zA-Z0-9]/g, "")}_7Day_Fibre_Plan.png`;
+    const file = new File([blob], fileName, { type: "image/png" });
+    const shareCaption = `Here is my personalized 7-Day FibreScore Reset (${stats.finalScore}/100) from fibrescore.in!`;
+
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      try {
+        await navigator.share({
+          title: "My 7-Day FibreScore Plan",
+          text: shareCaption,
+          files: [file]
+        });
+        return;
+      } catch (err) {}
     }
 
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = fileName;
+    link.click();
+    window.open(`https://wa.me/?text=${encodeURIComponent(shareCaption + "\n\n" + planText)}`, "_blank");
+  }, "image/png");
+}
     function drawRoundRect(ctx, x, y, w, h, r) {
       ctx.beginPath();
       ctx.moveTo(x + r, y);
@@ -2029,8 +2129,11 @@ const finalScore = Math.max(0, Math.min(100, rawScore));
                   <button type="submit" class="btn-primary">Send My Plan on WhatsApp →</button>
                 </form>
               ` : `
-                <h3>You're in! 🎉</h3>
-                <p style="margin-bottom:0;">Your personalized <strong>7-Day ${state.diet === 'veg' ? 'Veg' : state.diet === 'egg' ? 'Eggetarian' : 'Non-Veg'} Fibre Reset</strong> is queued for your WhatsApp.</p>
+              <h3>You're in! 🎉</h3>
+          <p style="margin-bottom:12px;">Your personalized <strong>7-Day ${state.diet === 'veg' ? 'Veg' : state.diet === 'egg' ? 'Eggetarian' : 'Non-Veg'} Fibre Reset</strong> is ready.</p>
+          <button type="button" class="btn-primary" onclick="sharePlanOnWhatsApp(${JSON.stringify(stats).replace(/"/g, '&quot;')})" style="margin-top:4px;">
+            Share / Download My 7-Day Plan on WhatsApp
+          </button>
               `}
             </div>
 
