@@ -1361,9 +1361,9 @@ bfastRes.fibre += bfastSideFibre;
      let din = dinMap[state.dinnerStyle] || { g: 0, pen: 0 };
 
 if (state.dinnerStyle === "same_as_lunch") {
-  // Reuse lunch base + sides (~90% portion for typical dinner)
-  const lunchTotalG = (lunchBaseRes.fibre || 0) + (lunchSideRes.fibre || 0);
-  din = { g: Math.round(lunchTotalG * 0.9 * 10) / 10, pen: 0 };
+  // Reuse the exact lunchfibre shown on the results screen (~90% portion)
+  din = { g: Math.round(lunchfibre * 0.9 * 10) / 10, pen: 0 };
+}
 } else if (state.dinnerItems && Object.keys(state.dinnerItems).length > 0) {
   // Custom dinner steppers + their inline side chips
   const dinRes = sumItems(state.dinnerItems, DINNER_FOODS);
