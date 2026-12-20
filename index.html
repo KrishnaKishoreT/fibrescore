@@ -650,6 +650,39 @@ section:has(.food-grid) {
   padding-top: 34px !important;
   padding-bottom: 34px !important;
 }
+    /* Satisfying green selection state on quiz cards */
+.opt-card.selected, .option-card.selected, .quiz-option.selected {
+  background: #ecf7f0 !important;
+  border-color: #156534 !important;
+  box-shadow: 0 0 0 2px rgba(21, 101, 52, 0.16) !important;
+  transform: scale(0.99);
+  transition: all 0.15s ease;
+}
+
+.opt-card.selected .radio,
+.option-card.selected .radio,
+.quiz-option.selected .radio,
+.opt-card.selected .check,
+.option-card.selected .check {
+  background: #156534 !important;
+  border-color: #156534 !important;
+  position: relative;
+}
+
+.opt-card.selected .radio::after,
+.option-card.selected .radio::after,
+.quiz-option.selected .radio::after,
+.opt-card.selected .check::after,
+.option-card.selected .check::after {
+  content: "✓";
+  color: #fff;
+  font-size: 13px;
+  font-weight: 800;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -52%);
+}
 </style>
 </head>
 <body>
