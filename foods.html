@@ -427,7 +427,7 @@ body {
 
     <div class="search-wrap">
       <span class="search-icon">🔍</span>
-      <input id="search-input" class="search-input" type="text" placeholder="e.g. bangaladumpa, aloo, guava, toor dal, idli..." oninput="handleSearch()" />
+      <input id="search-input" class="search-input" type="search" enterkeyhint="search" placeholder="e.g. bangaladumpa, aloo, guava, toor dal, idli..." oninput="handleSearch()" />
       <button id="clear-btn" class="clear-btn" onclick="clearSearch()" aria-label="Clear search">×</button>
     </div>
     <div id="match-hint" class="match-hint"></div>
@@ -4654,6 +4654,42 @@ body {
 
     renderChips();
     renderResults();
+ // Auto-hide mobile keyboard on iOS & Android
+(function () {
+  const input = document.getElementById("search-input");
+  const listEl = document.getElementById("results-list");
+  if (!input) return;
+
+  function hideKeyboard() {
+    if (document.activeElement === input) {
+      input.blur();
+    }
+  }
+
+  // 1. Pressing Search / Enter on Android or iOS keyboard
+  input.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" || e.keyCode === 13) {
+      e.preventDefault();
+      hideKeyboard();
+      if (listEl) listEl.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  });
+
+  // 2. Touching/swiping anywhere on the results area (works instantly on Android & iOS)
+  if (listEl) {
+    listEl.addEventListener("touchstart", hideKeyboard, { passive: true });
+    listEl.addEventListener("touchmove", hideKeyboard, { passive: true });
+  }
+
+  // 3. Scrolling the page dismisses the keyboard
+  let lastY = window.scrollY;
+  window.addEventListener("scroll", function () {
+    if (Math.abs(window.scrollY - lastY) > 10) {
+      hideKeyboard();
+    }
+    lastY = window.scrollY;
+  }, { passive: true });
+})();
   </script>
 </body>
 </html>
