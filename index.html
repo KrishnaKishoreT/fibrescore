@@ -683,6 +683,36 @@ section:has(.food-grid) {
   left: 50%;
   transform: translate(-50%, -52%);
 }
+    /* Inline accompaniment chips inside expanded breakfast cards */
+.side-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+}
+.side-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #53665a;
+  margin-right: 2px;
+}
+.side-chip {
+  border: 1px solid #c9ded0;
+  background: #ffffff;
+  color: #2f4236;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 10px;
+  border-radius: 99px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.side-chip.active {
+  background: #156534;
+  border-color: #156534;
+  color: #ffffff;
+}
 </style>
 </head>
 <body>
