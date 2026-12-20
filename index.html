@@ -1085,62 +1085,62 @@ section:has(.food-grid) {
 
     // Food Catalog
     const BFAST_FOODS = {
-      south: [
-       { id: "idli", name: "Idli", emoji: "🍘", unit: "pc", def: 2, max: 8, fibre: 0.6,
-  sides: [{ id: "sambar", label: "Sambar", fibre: 1.8 }, { id: "chutney", label: "Chutney", fibre: 0.8 }] },
-{ id: "dosa", name: "Plain / Masala Dosa", emoji: "🥞", unit: "pc", def: 1, max: 5, fibre: 1.2,
-  sides: [{ id: "sambar", label: "Sambar", fibre: 1.8 }, { id: "chutney", label: "Chutney", fibre: 0.8 }] },
-{ id: "pesarattu", name: "Pesarattu / Ragi Dosa", emoji: "🌮", unit: "pc", def: 1, max: 5, fibre: 2.5,
-  sides: [{ id: "chutney", label: "Chutney", fibre: 0.8 }, { id: "ginger", label: "Ginger / Allam", fibre: 0.4 }] },
-{ id: "upma", name: "Upma / Pongal", emoji: "🥣", unit: "katori", def: 1, max: 4, fibre: 1.5,
-  sides: [{ id: "chutney", label: "Chutney", fibre: 0.8 }, { id: "sambar", label: "Sambar", fibre: 1.8 }] },
-{ id: "vada", name: "Vada / Bonda", emoji: "🍩", unit: "pc", def: 1, max: 6, fibre: 1.0,
-  sides: [{ id: "sambar", label: "Sambar", fibre: 1.8 }, { id: "chutney", label: "Chutney", fibre: 0.8 }] },
-{ id: "poori_chapati", name: "Poori / Chapati", emoji: "🫓", unit: "pc", def: 2, max: 6, fibre: 1.6,
-  sides: [{ id: "veg_curry", label: "Veg Curry / Sabzi", fibre: 2.2 }, { id: "chana_dal", label: "Chana / Dal", fibre: 3.0 }] },
-      ],
+     south: [
+      { id: "idli", name: "Idli", emoji: "🍘", unit: "pc", def: 2, max: 8, fibre: 0.6, diet: ["veg", "egg", "nonveg"],
+        sides: [{ id: "sambar", label: "Sambar", fibre: 1.8 }, { id: "chutney", label: "Chutney", fibre: 0.8 }] },
+      { id: "dosa", name: "Plain / Masala Dosa", emoji: "🥞", unit: "pc", def: 1, max: 5, fibre: 1.2, diet: ["veg", "egg", "nonveg"],
+        sides: [{ id: "sambar", label: "Sambar", fibre: 1.8 }, { id: "chutney", label: "Chutney", fibre: 0.8 }] },
+      { id: "pesarattu", name: "Pesarattu / Ragi Dosa", emoji: "🌮", unit: "pc", def: 1, max: 5, fibre: 2.5, diet: ["veg", "egg", "nonveg"],
+        sides: [{ id: "chutney", label: "Chutney", fibre: 0.8 }, { id: "ginger", label: "Ginger / Allam", fibre: 0.4 }] },
+      { id: "upma", name: "Upma / Pongal", emoji: "🥣", unit: "katori", def: 1, max: 4, fibre: 1.5, diet: ["veg", "egg", "nonveg"],
+        sides: [{ id: "chutney", label: "Chutney", fibre: 0.8 }, { id: "sambar", label: "Sambar", fibre: 1.8 }] },
+      { id: "vada", name: "Vada / Bonda", emoji: "🍩", unit: "pc", def: 1, max: 6, fibre: 1.0, diet: ["veg", "egg", "nonveg"],
+        sides: [{ id: "sambar", label: "Sambar", fibre: 1.8 }, { id: "chutney", label: "Chutney", fibre: 0.8 }] },
+      { id: "poori_chapati", name: "Poori / Chapati", emoji: "🫓", unit: "pc", def: 2, max: 6, fibre: 1.6, diet: ["veg", "egg", "nonveg"],
+        sides: [{ id: "veg_curry", label: "Veg Curry / Sabzi", fibre: 2.2 }, { id: "chana_dal", label: "Chana / Dal", fibre: 3.0 }] },
+    ],
       north: [
-        { id: "roti_bf", name: "Plain Roti / Phulka", unit: "pc", emoji: "🫓", fiber: 1.8, def: 2, max: 6, diet: ["veg","egg","nonveg"] },
-        { id: "paratha", name: "Aloo / Gobi Paratha", unit: "pc", emoji: "🥙", fiber: 2.2, def: 2, max: 5, diet: ["veg","egg","nonveg"] },
-        { id: "poha", name: "Poha", unit: "katori", emoji: "🍚", fiber: 1.8, def: 1, max: 3, diet: ["veg","egg","nonveg"] },
-        { id: "chole_bf", name: "Chole / Dal", unit: "katori", emoji: "🍛", fiber: 3.5, def: 1, max: 3, diet: ["veg","egg","nonveg"] },
-        { id: "chilla", name: "Dalia / Besan Chilla", unit: "pc / bowl", emoji: "🥞", fiber: 2.5, def: 1, max: 3, diet: ["veg","egg","nonveg"] },
-        { id: "egg_paratha", name: "Egg Paratha / Bhurji", unit: "serving", emoji: "🍳", fiber: 1.2, def: 1, max: 3, diet: ["egg","nonveg"], animal: true }
+        { id: "roti_bf", name: "Plain Roti / Phulka", unit: "pc", emoji: "🫓", fibre: 1.8, def: 2, max: 6, diet: ["veg","egg","nonveg"] },
+        { id: "paratha", name: "Aloo / Gobi Paratha", unit: "pc", emoji: "🥙", fibre: 2.2, def: 2, max: 5, diet: ["veg","egg","nonveg"] },
+        { id: "poha", name: "Poha", unit: "katori", emoji: "🍚", fibre: 1.8, def: 1, max: 3, diet: ["veg","egg","nonveg"] },
+        { id: "chole_bf", name: "Chole / Dal", unit: "katori", emoji: "🍛", fibre: 3.5, def: 1, max: 3, diet: ["veg","egg","nonveg"] },
+        { id: "chilla", name: "Dalia / Besan Chilla", unit: "pc / bowl", emoji: "🥞", fibre: 2.5, def: 1, max: 3, diet: ["veg","egg","nonveg"] },
+        { id: "egg_paratha", name: "Egg Paratha / Bhurji", unit: "serving", emoji: "🍳", fibre: 1.2, def: 1, max: 3, diet: ["egg","nonveg"], animal: true }
       ],
       english: [
-        { id: "white_bread", name: "White Bread / Toast", unit: "slice", emoji: "🍞", fiber: 0.6, def: 2, max: 6, diet: ["veg","egg","nonveg"] },
-        { id: "brown_bread", name: "Brown / Multigrain Bread", unit: "slice", emoji: "🥪", fiber: 1.5, def: 2, max: 6, diet: ["veg","egg","nonveg"] },
-        { id: "oats", name: "Oats / Muesli", unit: "bowl", emoji: "🥣", fiber: 4.0, def: 1, max: 2, diet: ["veg","egg","nonveg"] },
-        { id: "eggs_eng", name: "Boiled Eggs / Omelette", unit: "egg", emoji: "🥚", fiber: 0.0, def: 2, max: 6, diet: ["egg","nonveg"], animal: true },
-        { id: "chicken_sw", name: "Chicken Sandwich / Sausage", unit: "pc", emoji: "🍗", fiber: 0.8, def: 1, max: 3, diet: ["nonveg"], animal: true }
+        { id: "white_bread", name: "White Bread / Toast", unit: "slice", emoji: "🍞", fibre: 0.6, def: 2, max: 6, diet: ["veg","egg","nonveg"] },
+        { id: "brown_bread", name: "Brown / Multigrain Bread", unit: "slice", emoji: "🥪", fibre: 1.5, def: 2, max: 6, diet: ["veg","egg","nonveg"] },
+        { id: "oats", name: "Oats / Muesli", unit: "bowl", emoji: "🥣", fibre: 4.0, def: 1, max: 2, diet: ["veg","egg","nonveg"] },
+        { id: "eggs_eng", name: "Boiled Eggs / Omelette", unit: "egg", emoji: "🥚", fibre: 0.0, def: 2, max: 6, diet: ["egg","nonveg"], animal: true },
+        { id: "chicken_sw", name: "Chicken Sandwich / Sausage", unit: "pc", emoji: "🍗", fibre: 0.8, def: 1, max: 3, diet: ["nonveg"], animal: true }
       ],
       fruits: [
-        { id: "guava", name: "Guava", unit: "pc", emoji: "🍐", fiber: 5.4, def: 1, max: 3, diet: ["veg","egg","nonveg"] },
-        { id: "apple", name: "Apple / Pear", unit: "pc", emoji: "🍎", fiber: 4.0, def: 1, max: 3, diet: ["veg","egg","nonveg"] },
-        { id: "banana", name: "Banana", unit: "pc", emoji: "🍌", fiber: 2.6, def: 1, max: 4, diet: ["veg","egg","nonveg"] },
-        { id: "papaya", name: "Papaya / Melon", unit: "bowl", emoji: "🍈", fiber: 2.0, def: 1, max: 3, diet: ["veg","egg","nonveg"] },
-        { id: "juice", name: "Juice / Milkshake only", unit: "glass", emoji: "🥤", fiber: 0.5, def: 1, max: 2, diet: ["veg","egg","nonveg"] }
+        { id: "guava", name: "Guava", unit: "pc", emoji: "🍐", fibre: 5.4, def: 1, max: 3, diet: ["veg","egg","nonveg"] },
+        { id: "apple", name: "Apple / Pear", unit: "pc", emoji: "🍎", fibre: 4.0, def: 1, max: 3, diet: ["veg","egg","nonveg"] },
+        { id: "banana", name: "Banana", unit: "pc", emoji: "🍌", fibre: 2.6, def: 1, max: 4, diet: ["veg","egg","nonveg"] },
+        { id: "papaya", name: "Papaya / Melon", unit: "bowl", emoji: "🍈", fibre: 2.0, def: 1, max: 3, diet: ["veg","egg","nonveg"] },
+        { id: "juice", name: "Juice / Milkshake only", unit: "glass", emoji: "🥤", fibre: 0.5, def: 1, max: 2, diet: ["veg","egg","nonveg"] }
       ]
     };
 
     const LUNCH_BASE_FOODS = [
-      { id: "rice", name: "Rice", unit: "katori / bowl", emoji: "🍚", fiber: 1.5, def: 2, max: 4, diet: ["veg","egg","nonveg"] },
-      { id: "roti", name: "Roti / Phulka", unit: "pc", emoji: "🫓", fiber: 1.8, def: 2, max: 6, diet: ["veg","egg","nonveg"] },
-      { id: "veg_biryani", name: "Veg Pulav / Biryani", unit: "plate", emoji: "🍲", fiber: 1.8, def: 1, max: 2, diet: ["veg"] },
-      { id: "egg_biryani", name: "Egg Biryani / Pulav", unit: "plate", emoji: "🍛", fiber: 1.8, def: 1, max: 2, diet: ["egg"], animal: true },
-      { id: "nv_biryani", name: "Chicken / Mutton Biryani", unit: "plate", emoji: "🍛", fiber: 1.8, def: 1, max: 2, diet: ["nonveg"], animal: true }
+      { id: "rice", name: "Rice", unit: "katori / bowl", emoji: "🍚", fibre: 1.5, def: 2, max: 4, diet: ["veg","egg","nonveg"] },
+      { id: "roti", name: "Roti / Phulka", unit: "pc", emoji: "🫓", fibre: 1.8, def: 2, max: 6, diet: ["veg","egg","nonveg"] },
+      { id: "veg_biryani", name: "Veg Pulav / Biryani", unit: "plate", emoji: "🍲", fibre: 1.8, def: 1, max: 2, diet: ["veg"] },
+      { id: "egg_biryani", name: "Egg Biryani / Pulav", unit: "plate", emoji: "🍛", fibre: 1.8, def: 1, max: 2, diet: ["egg"], animal: true },
+      { id: "nv_biryani", name: "Chicken / Mutton Biryani", unit: "plate", emoji: "🍛", fibre: 1.8, def: 1, max: 2, diet: ["nonveg"], animal: true }
     ];
 
     const LUNCH_SIDE_FOODS = [
-      { id: "dal", name: "Dal / Sambar / Rasam", unit: "katori", emoji: "🍲", fiber: 3.0, def: 1, max: 3, diet: ["veg","egg","nonveg"] },
-      { id: "sabzi", name: "Sabzi / Poriyal / Stir-fry", unit: "katori", emoji: "🥦", fiber: 3.0, def: 1, max: 3, diet: ["veg","egg","nonveg"] },
-      { id: "salad", name: "Raw Salad Bowl", unit: "katori", emoji: "🥗", fiber: 2.5, def: 1, max: 3, diet: ["veg","egg","nonveg"] },
-      { id: "paneer", name: "Paneer / Soya Curry", unit: "katori", emoji: "🧀", fiber: 0.8, def: 1, max: 2, diet: ["veg","egg","nonveg"] },
-      { id: "curd", name: "Curd / Buttermilk only", unit: "katori", emoji: "🥛", fiber: 0.0, def: 1, max: 2, diet: ["veg","egg","nonveg"] },
-      { id: "egg_curry", name: "Egg Curry / Boiled Eggs", unit: "egg", emoji: "🥚", fiber: 0.0, def: 2, max: 4, diet: ["egg","nonveg"], animal: true },
-      { id: "chicken", name: "Chicken Curry / Fry", unit: "serving", emoji: "🍗", fiber: 0.0, def: 1, max: 3, diet: ["nonveg"], animal: true },
-      { id: "fish", name: "Fish Curry / Fry", unit: "pc", emoji: "🐟", fiber: 0.0, def: 1, max: 3, diet: ["nonveg"], animal: true },
-      { id: "mutton", name: "Mutton / Keema", unit: "serving", emoji: "🥩", fiber: 0.0, def: 1, max: 2, diet: ["nonveg"], animal: true }
+      { id: "dal", name: "Dal / Sambar / Rasam", unit: "katori", emoji: "🍲", fibre: 3.0, def: 1, max: 3, diet: ["veg","egg","nonveg"] },
+      { id: "sabzi", name: "Sabzi / Poriyal / Stir-fry", unit: "katori", emoji: "🥦", fibre: 3.0, def: 1, max: 3, diet: ["veg","egg","nonveg"] },
+      { id: "salad", name: "Raw Salad Bowl", unit: "katori", emoji: "🥗", fibre: 2.5, def: 1, max: 3, diet: ["veg","egg","nonveg"] },
+      { id: "paneer", name: "Paneer / Soya Curry", unit: "katori", emoji: "🧀", fibre: 0.8, def: 1, max: 2, diet: ["veg","egg","nonveg"] },
+      { id: "curd", name: "Curd / Buttermilk only", unit: "katori", emoji: "🥛", fibre: 0.0, def: 1, max: 2, diet: ["veg","egg","nonveg"] },
+      { id: "egg_curry", name: "Egg Curry / Boiled Eggs", unit: "egg", emoji: "🥚", fibre: 0.0, def: 2, max: 4, diet: ["egg","nonveg"], animal: true },
+      { id: "chicken", name: "Chicken Curry / Fry", unit: "serving", emoji: "🍗", fibre: 0.0, def: 1, max: 3, diet: ["nonveg"], animal: true },
+      { id: "fish", name: "Fish Curry / Fry", unit: "pc", emoji: "🐟", fibre: 0.0, def: 1, max: 3, diet: ["nonveg"], animal: true },
+      { id: "mutton", name: "Mutton / Keema", unit: "serving", emoji: "🥩", fibre: 0.0, def: 1, max: 2, diet: ["nonveg"], animal: true }
     ];
 
     const STEP_ORDER = [
@@ -1268,7 +1268,7 @@ function toggleSide(itemId, sideId) {
       setScreen("loading", false);
       const msgs = [
         "Analyzing your breakfast & lunch portions...",
-        "Checking your carb-to-fiber ratio...",
+        "Checking your carb-to-fibre ratio...",
         "Calibrating against your personal target..."
       ];
       let i = 0;
@@ -1284,15 +1284,15 @@ function toggleSide(itemId, sideId) {
     }
 
     function sumItems(store, list) {
-      let fiber = 0, animalCount = 0;
+      let fibre = 0, animalCount = 0;
       list.forEach(item => {
         const qty = store[item.id] || 0;
         if (qty > 0) {
-          fiber += qty * item.fiber;
+          fibre += qty * item.fibre;
           if (item.animal) animalCount += 1;
         }
       });
-      return { fiber, animalCount };
+      return { fibre, animalCount };
     }
 
     function computeScore() {
@@ -1303,12 +1303,12 @@ function toggleSide(itemId, sideId) {
       target = Math.max(22, Math.min(36, target));
 
       const bfastList = BFAST_FOODS[state.bfastStyle] || [];
-      const bfastRes = state.bfastHabit === "skip" ? { fiber: 0, animalCount: 0 } : sumItems(state.bfastItems, bfastList);
+      const bfastRes = state.bfastHabit === "skip" ? { fibre: 0, animalCount: 0 } : sumItems(state.bfastItems, bfastList);
       const lunchBaseRes = sumItems(state.lunchBase, LUNCH_BASE_FOODS);
       const lunchSideRes = sumItems(state.lunchSides, LUNCH_SIDE_FOODS);
 
       const midMap = { tea_biscuit: 0.5, tea: 0, nuts: 3.0, fruit: 3.5, none: 0 };
-      const midFiber = state.midMorning.reduce((acc, k) => acc + (midMap[k] || 0), 0);
+      const midfibre = state.midMorning.reduce((acc, k) => acc + (midMap[k] || 0), 0);
 
       const eveMap = {
         samosa: { g: 1.0, pen: -3 },
@@ -1330,18 +1330,18 @@ function toggleSide(itemId, sideId) {
       const din = dinMap[state.dinnerStyle] || { g: 0, pen: 0 };
 
       const timingBonus = state.preMealTiming === "always" ? 4 : (state.preMealTiming === "sometimes" ? 2 : 0);
-      const lunchFiber = lunchBaseRes.fiber + lunchSideRes.fiber;
-      const totalFiber = Number((bfastRes.fiber + midFiber + lunchFiber + eve.g + din.g).toFixed(1));
-      const gap = Math.max(0, Number((target - totalFiber).toFixed(1)));
-      const rawScore = (totalFiber / target) * 100 + eve.pen + din.pen + timingBonus;
+      const lunchfibre = lunchBaseRes.fibre + lunchSideRes.fibre;
+      const totalfibre = Number((bfastRes.fibre + midfibre + lunchfibre + eve.g + din.g).toFixed(1));
+      const gap = Math.max(0, Number((target - totalfibre).toFixed(1)));
+      const rawScore = (totalfibre / target) * 100 + eve.pen + din.pen + timingBonus;
       const finalScore = Math.max(18, Math.min(94, Math.round(rawScore)));
       const animalCount = bfastRes.animalCount + lunchBaseRes.animalCount + lunchSideRes.animalCount + (eve.animal || 0) + (din.animal || 0);
 
       return {
-        target, totalFiber, gap, finalScore,
-        bfastFiber: Number(bfastRes.fiber.toFixed(1)),
-        lunchFiber: Number(lunchFiber.toFixed(1)),
-        otherFiber: Number((midFiber + eve.g + din.g).toFixed(1)),
+        target, totalfibre, gap, finalScore,
+        bfastfibre: Number(bfastRes.fibre.toFixed(1)),
+        lunchfibre: Number(lunchfibre.toFixed(1)),
+        otherfibre: Number((midfibre + eve.g + din.g).toFixed(1)),
         saladBowls: Math.ceil(gap / 2.5),
         guavas: Math.ceil(gap / 5.4),
         animalCount
@@ -1480,7 +1480,7 @@ function toggleSide(itemId, sideId) {
         // Summary sentence
         ctx.fillStyle = "#112418";
         ctx.font = "600 34px Inter, -apple-system, sans-serif";
-        const line1 = `I am getting ~${stats.totalFiber}g of my ${stats.target}g daily target`;
+        const line1 = `I am getting ~${stats.totalfibre}g of my ${stats.target}g daily target`;
         const line2 = stats.gap > 0
           ? `— missing ${stats.gap}g of fibre every day.`
           : `— hitting my daily fibre target!`;
@@ -1489,9 +1489,9 @@ function toggleSide(itemId, sideId) {
 
         // Meal breakdown bars
         const bars = [
-          { label: "Breakfast", val: stats.bfastFiber, max: 10, y: 742 },
-          { label: "Lunch", val: stats.lunchFiber, max: 12, y: 842 },
-          { label: "Snacks & Dinner", val: stats.otherFiber, max: 12, y: 942 }
+          { label: "Breakfast", val: stats.bfastfibre, max: 10, y: 742 },
+          { label: "Lunch", val: stats.lunchfibre, max: 12, y: 842 },
+          { label: "Snacks & Dinner", val: stats.otherfibre, max: 12, y: 942 }
         ];
 
         bars.forEach(b => {
@@ -1895,7 +1895,7 @@ function toggleSide(itemId, sideId) {
               <div class="score-num" style="color:${tier.color}">${stats.finalScore}<span style="font-size:22px;color:var(--muted)">/100</span></div>
               <div class="score-pill" style="background:${tier.color}">${tier.label}</div>
               <div class="gap-box">
-                You're getting <strong>~${stats.totalFiber}g</strong> of your <strong>${stats.target}g</strong> daily target.<br/>
+                You're getting <strong>~${stats.totalfibre}g</strong> of your <strong>${stats.target}g</strong> daily target.<br/>
                 ${stats.gap > 0
                   ? `You're missing <strong>${stats.gap}g daily</strong> — equal to about <strong>${stats.saladBowls} extra bowls of salad</strong> or <strong>${stats.guavas} guavas</strong> every day.`
                   : `You're hitting your daily target! Focus on pre-meal timing for steady energy.`}
@@ -1911,16 +1911,16 @@ function toggleSide(itemId, sideId) {
             <div class="breakdown">
               <h3>Meal-by-Meal Fibre Breakdown</h3>
               <div class="bar-row">
-                <div class="bar-label"><span>Breakfast</span><span>~${stats.bfastFiber}g</span></div>
-                <div class="bar-bg"><div class="bar-fill" style="width:${Math.min(100, (stats.bfastFiber/10)*100)}%"></div></div>
+                <div class="bar-label"><span>Breakfast</span><span>~${stats.bfastfibre}g</span></div>
+                <div class="bar-bg"><div class="bar-fill" style="width:${Math.min(100, (stats.bfastfibre/10)*100)}%"></div></div>
               </div>
               <div class="bar-row">
-                <div class="bar-label"><span>Lunch</span><span>~${stats.lunchFiber}g</span></div>
-                <div class="bar-bg"><div class="bar-fill" style="width:${Math.min(100, (stats.lunchFiber/12)*100)}%"></div></div>
+                <div class="bar-label"><span>Lunch</span><span>~${stats.lunchfibre}g</span></div>
+                <div class="bar-bg"><div class="bar-fill" style="width:${Math.min(100, (stats.lunchfibre/12)*100)}%"></div></div>
               </div>
               <div class="bar-row">
-                <div class="bar-label"><span>Snacks & Dinner</span><span>~${stats.otherFiber}g</span></div>
-                <div class="bar-bg"><div class="bar-fill" style="width:${Math.min(100, (stats.otherFiber/12)*100)}%"></div></div>
+                <div class="bar-label"><span>Snacks & Dinner</span><span>~${stats.otherfibre}g</span></div>
+                <div class="bar-bg"><div class="bar-fill" style="width:${Math.min(100, (stats.otherfibre/12)*100)}%"></div></div>
               </div>
             </div>
 
