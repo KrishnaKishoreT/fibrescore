@@ -1142,6 +1142,17 @@ section:has(.food-grid) {
       { id: "fish", name: "Fish Curry / Fry", unit: "pc", emoji: "🐟", fibre: 0.0, def: 1, max: 3, diet: ["nonveg"], animal: true },
       { id: "mutton", name: "Mutton / Keema", unit: "serving", emoji: "🥩", fibre: 0.0, def: 1, max: 2, diet: ["nonveg"], animal: true }
     ];
+    
+    const DINNER_FOODS = [
+  { id: "roti_din", name: "Roti / Chapati", emoji: "🫓", unit: "pc", def: 2, max: 6, fibre: 1.6, diet: ["veg", "egg", "nonveg"],
+    sides: [{ id: "sabzi_din", label: "Sabzi / Curry", fibre: 2.2 }, { id: "dal_din", label: "Dal / Chana", fibre: 3.0 }] },
+  { id: "rice_din", name: "Rice / Khichdi / Pulav", emoji: "🍚", unit: "katori", def: 1, max: 4, fibre: 1.5, diet: ["veg", "egg", "nonveg"],
+    sides: [{ id: "sambar_din", label: "Dal / Sambar", fibre: 2.5 }, { id: "curd_din", label: "Curd / Raita", fibre: 0.2 }] },
+  { id: "tiffin_din", name: "Dosa / Idli / Upma", emoji: "🥞", unit: "pc/katori", def: 2, max: 6, fibre: 1.0, diet: ["veg", "egg", "nonveg"],
+    sides: [{ id: "chutney_din", label: "Chutney", fibre: 0.8 }, { id: "sambar_din2", label: "Sambar", fibre: 1.8 }] },
+  { id: "soup_salad_din", name: "Soup / Salad / Oats", emoji: "🥗", unit: "bowl", def: 1, max: 3, fibre: 3.5, diet: ["veg", "egg", "nonveg"] },
+  { id: "protein_din", name: "Egg / Chicken / Fish / Paneer", emoji: "🍗", unit: "serving", def: 1, max: 3, fibre: 0.5, diet: ["veg", "egg", "nonveg"] }
+];
 
     const STEP_ORDER = [
       "diet","bfastHabit","bfastStyle","bfastItems","midMorning","energy1130",
