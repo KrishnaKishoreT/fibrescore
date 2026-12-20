@@ -1318,6 +1318,25 @@ function toggleSide(itemId, sideId) {
       const bfastRes = state.bfastHabit === "skip" ? { fibre: 0, animalCount: 0 } : sumItems(state.bfastItems, bfastList);
       const lunchBaseRes = sumItems(state.lunchBase, LUNCH_BASE_FOODS);
       const lunchSideRes = sumItems(state.lunchSides, LUNCH_SIDE_FOODS);
+      // Add inline accompaniment chips (e.g., Sambar, Chutney, Veg Curry)
+function sumSideChips(selectedItemsObj, catalogList) {
+  let g = 0;
+  const sidesState = state.sides || {};
+  Object.keys(selectedItemsObj || {}).forEach(itemId => {
+    if ((selectedItemsObj[itemId] || 0) <= 0) return;
+    const item = catalogList.find(x => x.id === itemId);
+    if (!item || !item.sides) return;
+    const chosen = sidesState[itemId] || [];
+    chosen.forEach(sId => {
+      const sObj = item.sides.find(s => s.id === sId);
+      if (sObj) g += (sObj.fibre || 0);
+    });
+  });
+  return g;
+}
+
+const bfastSideFibre = state.bfastHabit === "skip" ? 0 : sumSideChips(state.bfastItems, bfastList);
+bfastRes.fibre += bfastSideFibre;
 
       const midMap = { tea_biscuit: 0.5, tea: 0, nuts: 3.0, fruit: 3.5, none: 0 };
       const midfibre = state.midMorning.reduce((acc, k) => acc + (midMap[k] || 0), 0);
@@ -1339,15 +1358,18 @@ function toggleSide(itemId, sideId) {
         nv_dinner: { g: 3.0, pen: 0, animal: 1 },
         heavy: { g: 2.0, pen: -3 }
       };
-      const din = dinMap[state.dinnerStyle] || { g: 0, pen: 0 };
+     let din = dinMap[state.dinnerStyle] || { g: 0, pen: 0 };
 
-      const timingBonus = state.preMealTiming === "always" ? 4 : (state.preMealTiming === "sometimes" ? 2 : 0);
-      const lunchfibre = lunchBaseRes.fibre + lunchSideRes.fibre;
-      const totalfibre = Number((bfastRes.fibre + midfibre + lunchfibre + eve.g + din.g).toFixed(1));
-      const gap = Math.max(0, Number((target - totalfibre).toFixed(1)));
-      const rawScore = (totalfibre / target) * 100 + eve.pen + din.pen + timingBonus;
-      const finalScore = Math.max(18, Math.min(94, Math.round(rawScore)));
-      const animalCount = bfastRes.animalCount + lunchBaseRes.animalCount + lunchSideRes.animalCount + (eve.animal || 0) + (din.animal || 0);
+if (state.dinnerStyle === "same_as_lunch") {
+  // Reuse lunch base + sides (~90% portion for typical dinner)
+  const lunchTotalG = (lunchBaseRes.fibre || 0) + (lunchSideRes.fibre || 0);
+  din = { g: Math.round(lunchTotalG * 0.9 * 10) / 10, pen: 0 };
+} else if (state.dinnerItems && Object.keys(state.dinnerItems).length > 0) {
+  // Custom dinner steppers + their inline side chips
+  const dinRes = sumItems(state.dinnerItems, DINNER_FOODS);
+  const dinSideFibre = sumSideChips(state.dinnerItems, DINNER_FOODS);
+  din = { g: (dinRes.fibre || 0) + dinSideFibre, pen: 0, animal: dinRes.animalCount || 0 };
+}
 
       return {
         target, totalfibre, gap, finalScore,
